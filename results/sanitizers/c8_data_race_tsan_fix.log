@@ -1,0 +1,3 @@
+[C8 FIX] SynchronizedStorage (std::shared_mutex)
+  taille = 40000 (attendu 40000), lectures reussies pendant l'ecriture = 121
+OK
