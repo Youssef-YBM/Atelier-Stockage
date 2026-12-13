@@ -22,7 +22,7 @@ import matplotlib
 
 matplotlib.use("Agg")   # rendu fichier, sans fenêtre
 import matplotlib.pyplot as plt
-from matplotlib.ticker import FuncFormatter
+from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
 
 # ---------------------------------------------------------------- style ------
 # Palette catégorielle validée (ordre fixe ; la couleur suit la stratégie,
@@ -43,6 +43,7 @@ plt.rcParams.update({
     "axes.spines.top": False, "axes.spines.right": False,
     "legend.frameon": False, "legend.labelcolor": TEXT,
     "lines.linewidth": 2, "lines.markersize": 6,
+    "axes.axisbelow": True,   # grille derrière les barres
 })
 
 
@@ -51,6 +52,28 @@ def fmt_n(x, _pos=None):
     if x >= 1e6: return f"{x / 1e6:g}M"
     if x >= 1e3: return f"{x / 1e3:g}k"
     return f"{x:g}"
+
+
+def log_y(ax):
+    """Axe Y logarithmique lisible : graduations 1-2-5 en ns / µs / ms."""
+    ax.set_yscale("log")
+    ax.yaxis.set_major_locator(LogLocator(base=10, subs=(1.0, 2.0, 5.0)))
+    ax.yaxis.set_major_formatter(FuncFormatter(fmt_ns))
+    ax.yaxis.set_minor_formatter(NullFormatter())
+
+
+def headroom(ax, factor=1.18):
+    """Espace au-dessus des barres pour les étiquettes de valeur."""
+    lo, hi = ax.get_ylim()
+    if ax.get_yscale() == "log":
+        ax.set_ylim(lo, hi * factor * 1.5)
+    else:
+        ax.set_ylim(lo, hi * factor)
+
+
+def fmt_val(x):
+    """Étiquette de valeur : une décimale sous 10, entier au-delà."""
+    return f"{x:.1f}" if x < 10 else f"{x:.0f}"
 
 
 def fmt_ns(x, _pos=None):
@@ -106,8 +129,7 @@ def line_panel(ax, summary, exp, variant, title, strats=STRATS, ylabel="ns / op�
         ax.plot(xs, med, style, color=COLORS[s], marker=MARKERS[s], label=LABELS[s] + label_suffix)
     ax.set_xscale("log")
     if logy:
-        ax.set_yscale("log")
-        ax.yaxis.set_major_formatter(FuncFormatter(fmt_ns))
+        log_y(ax)
     ax.xaxis.set_major_formatter(FuncFormatter(fmt_n))
     ax.set_xlabel("N (nombre d'enregistrements)")
     ax.set_ylabel(ylabel)
@@ -133,8 +155,9 @@ def grouped_bars(ax, groups, values_by_strat, title, ylabel, logy=False, annotat
     ax.set_xticklabels(groups)
     ax.grid(axis="x", visible=False)
     if logy:
-        ax.set_yscale("log")
-        ax.yaxis.set_major_formatter(FuncFormatter(fmt_ns))
+        log_y(ax)
+    if annotate:
+        headroom(ax)
     ax.set_ylabel(ylabel)
     ax.set_title(title, loc="left")
 
@@ -166,7 +189,7 @@ def fig_lookup(summary, out, note, ns):
     for ax, v, t in [(axes[0], "hit", "succès (clé présente)"), (axes[1], "miss", "échec (clé absente)")]:
         vals = {s: [median_at(summary, "B02_lookup", v, s, n) for n in ns] for s in STRATS}
         grouped_bars(ax, [fmt_n(n) for n in ns], vals, f"B02 recherche exacte — {t}",
-                     "ns / recherche (médiane)", logy=True, annotate=lambda x: f"{x:.0f}")
+                     "ns / recherche (médiane)", logy=True, annotate=fmt_val)
     axes[0].legend(fontsize=8)
     for ax in axes: ax.set_xlabel("N")
     save(fig, out, "02_lookup.png", note)
@@ -235,7 +258,7 @@ def fig_memory(memory, out, note, n_max):
     fig, ax = plt.subplots(figsize=(10, 4.4))
     vals = {s: [rows.get((s, lv)) for lv, _ in levels] for s in STRATS}
     grouped_bars(ax, [t for _, t in levels], vals, f"B09 octets par élément — N = {fmt_n(n_max)}",
-                 "octets / élément", annotate=lambda x: f"{x:.0f}")
+                 "octets / élément", annotate=fmt_val)
     ax.legend(fontsize=8)
     save(fig, out, "07_memory_bytes_per_element.png",
          note + "  |  (c) : variation de PrivateUsage, peut sous-estimer (réutilisation du tas).")
@@ -248,7 +271,7 @@ def fig_allocators(summary, out, note, n_max):
         vals = {s: [median_at(summary, exp, r, s, n_max) for r in res] for s in STRATS}
         grouped_bars(ax, ["new/delete", "unsynchronized_pool", "monotonic_buffer"], vals,
                      f"B08 allocateurs — {t} (N = {fmt_n(n_max)})", "ns / élément",
-                     annotate=lambda x: f"{x:.0f}")
+                     annotate=fmt_val)
     axes[0].legend(fontsize=8)
     save(fig, out, "08_allocators.png", note)
 
@@ -271,11 +294,11 @@ def fig_overheads(summary, out, note, n_max):
             ax.annotate(f"{(o - b) / b * 100:+.0f} %\n({o - b:+.1f} ns)", (i + width / 2, o), ha="center",
                         va="bottom", fontsize=7.5, color=TEXT, xytext=(0, 2), textcoords="offset points")
         ax.set_xticks(range(3))
-        ax.set_xticklabels([f"{x}\n(pâle = {base}, plein = {other})" for x in ("Tree", "Hash", "Hybrid")],
-                           fontsize=8)
+        ax.set_xticklabels(["Tree", "Hash", "Hybrid"])
         ax.grid(axis="x", visible=False)
         ax.set_ylabel("ns / opération (médiane)")
-        ax.set_title(f"{t}\nN = {fmt_n(n_max)}", loc="left")
+        ax.set_title(f"{t}\nN = {fmt_n(n_max)} — pâle = {base}, foncé = {other}", loc="left")
+        headroom(ax, 1.25)
     save(fig, out, "09_overheads_decorator_dispatch.png", note)
 
 
@@ -293,9 +316,9 @@ def fig_theory(summary, out, note):
         scale = ys[0] / theory_fn(xs[0])
         ax.plot(xs, ys, "-", color=COLORS[strat], marker=MARKERS[strat], label=f"mesuré — {LABELS[strat]}")
         ax.plot(xs, [theory_fn(x) * scale for x in xs], "--", color=THEORY, label=theory_label)
-        ax.set_xscale("log"); ax.set_yscale("log")
+        ax.set_xscale("log")
+        log_y(ax)
         ax.xaxis.set_major_formatter(FuncFormatter(fmt_n))
-        ax.yaxis.set_major_formatter(FuncFormatter(fmt_ns))
         ax.set_xlabel("N"); ax.set_ylabel(ylabel)
         ax.set_title(title, loc="left")
         ax.legend(fontsize=8)
@@ -324,7 +347,7 @@ def fig_mixed(summary, out, note, ns):
         return
     fig, ax = plt.subplots(figsize=(10, 4.2))
     grouped_bars(ax, [fmt_n(n) for n in ns], vals, "B10 charge mixte (80 % get, 15 % put, 5 % range)",
-                 "ns / opération (médiane)", logy=True, annotate=lambda x: f"{x:.0f}")
+                 "ns / opération (médiane)", logy=True, annotate=fmt_val)
     ax.set_xlabel("N")
     ax.legend(fontsize=8)
     save(fig, out, "11_mixed_workload.png", note)

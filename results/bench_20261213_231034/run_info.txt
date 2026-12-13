@@ -1,0 +1,60 @@
+=== Campagne de benchmarks : moteur de stockage capteurs ===
+
+[Machine]
+machine                         : Micro-Star International Co., Ltd. Stealth GS66 12UGS
+bios                            : E16V5IFB.10A
+cpu                             : 12th Gen Intel(R) Core(TM) i7-12700H
+topologie                       : 20 processeurs logiques ; 6 coeurs P (12 logiques), 8 coeurs E (8 logiques)
+ram_totale                      : 15.7 Gio
+ram_disponible_au_lancement     : 2.9 Gio
+os                              : Windows 11 (Professional, 26H2) build 10.0.26300
+alimentation                    : secteur
+batterie                        : 92 %
+plan_alimentation               : Balanced
+
+[Compilation]
+compilateur                     : 16.2.0
+standard C++                    : 202002
+type de build                   : Release
+options                         :  -O2 -DNDEBUG
+NDEBUG                          : defini (assertions desactivees)
+
+[Horloge std::chrono::steady_clock]
+periode declaree (ns)           : 1.000000
+plus petit pas observe (ns)     : 100.000000
+cout moyen de now() (ns)        : 28.012700
+is_steady                       : oui
+
+[Protocole]
+tailles N                       : 1000 10000 100000 1000000 
+repetitions                     : 10 (+1 echauffement non enregistre)
+graine                          : 42
+cles inserees / absentes        : paires 2..2N / impaires 1..2N-1
+ordre des strategies            : rotation a chaque repetition
+requetes intervalle             : 200 etroites (k=10), 20 larges (k=N/10)
+charge mixte B10                : 20000 ops : 80% get, 15% put, 5% range etroit
+epinglage                       : thread epingle sur le processeur logique 0 (classe d'efficacite 1, la plus performante) : ok ; priorite HIGH_PRIORITY_CLASS : ok ; thread THREAD_PRIORITY_HIGHEST : ok
+sizeof(Sensor) (octets)         : 152
+debut                           : 2026-12-13 23:10:34
+
+[Durees reelles]
+fin                             : 2026-12-13 23:32:23
+duree totale                    : 21:49  (21.813378 min)
+  B01_insert                    : 01:07  (66.707380 s)
+  B02_lookup                    : 00:24  (23.957089 s)
+  B03_erase                     : 01:34  (93.529449 s)
+  B04_traversal                 : 00:09  (9.137879 s)
+  B05_range                     : 02:42  (162.451421 s)
+  B06_decorator                 : 01:46  (106.189142 s)
+  B07_dispatch                  : 01:09  (69.389149 s)
+  B08_allocators                : 01:33  (92.960184 s)
+  B09_memory                    : 00:09  (8.961464 s)
+  B10_mixed                     : 11:12  (671.882303 s)
+  build_read_storages           : 00:03  (2.862640 s)
+  dataset_generation            : 00:00  (0.136456 s)
+pic working set (Mio)           : 863
+alimentation a la fin           : secteur
+
+[Resultat]
+mesures enregistrees            : 2960
+checksums faux (T10)            : 0
