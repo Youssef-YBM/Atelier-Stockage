@@ -19,3 +19,4 @@ c6_two_index_exception     bug exit=1    data.size() = 2, order.size() = 1  -> I
 c7_recursive_destruction   fix exit=0    (aucun diagnostic)
 c7_recursive_destruction   bug exit=1    ERROR: AddressSanitizer: stack-overflow on address 0x7ffef5440ff8 (pc 0x00000040127a bp 0x7ffef5441000 sp 0x7f
 c8_data_race_tsan          fix exit=0    (aucun diagnostic)
+c8_data_race_tsan          bug exit=66   WARNING: ThreadSanitizer: data race (pid=847)
