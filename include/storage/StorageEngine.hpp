@@ -21,6 +21,7 @@
 #pragma once
 
 #include "storage/IStorage.hpp"
+#include "storage/InstrumentedStorage.hpp"
 #include "storage/Sensor.hpp"
 #include "storage/StorageFactory.hpp"
 
@@ -86,6 +87,12 @@ public:
 
     /// Accès en lecture seule à la stratégie (benchmarks, diagnostic).
     [[nodiscard]] const IStorage& storage() const noexcept { return *storage_; }
+
+    /// Le Decorator d'instrumentation, ou nullptr si le moteur n'est pas instrumenté.
+    /// Pointeur observateur : il devient invalide après reset() ou switchStrategy().
+    [[nodiscard]] const InstrumentedStorage* instrumentation() const noexcept {
+        return dynamic_cast<const InstrumentedStorage*>(storage_.get());
+    }
 
 private:
     StorageKind               kind_;

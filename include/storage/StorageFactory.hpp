@@ -32,6 +32,9 @@ struct StorageOptions {
 
     /// Taille attendue : reserve() pour Hash et Hybrid (ignorée par Tree).
     std::size_t expectedSize = 0;
+
+    /// true : la stratégie est enveloppée dans InstrumentedStorage (Decorator).
+    bool instrumented = false;
 };
 
 class StorageFactory {

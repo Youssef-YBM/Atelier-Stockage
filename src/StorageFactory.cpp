@@ -5,6 +5,7 @@
 
 #include "storage/HashStorage.hpp"
 #include "storage/HybridStorage.hpp"
+#include "storage/InstrumentedStorage.hpp"
 #include "storage/TreeStorage.hpp"
 
 #include <cctype>
@@ -20,12 +21,19 @@ std::unique_ptr<IStorage> StorageFactory::create(StorageKind kind, const Storage
     // std::make_unique : allocation et construction en une seule expression,
     // sans new visible. Si le constructeur lève, la mémoire est libérée
     // automatiquement (RAII, M01).
+    std::unique_ptr<IStorage> base;
     switch (kind) {
-        case StorageKind::Tree:   return std::make_unique<TreeStorage>(res);
-        case StorageKind::Hash:   return std::make_unique<HashStorage>(res, opt.expectedSize);
-        case StorageKind::Hybrid: return std::make_unique<HybridStorage>(res, opt.expectedSize);
+        case StorageKind::Tree:   base = std::make_unique<TreeStorage>(res); break;
+        case StorageKind::Hash:   base = std::make_unique<HashStorage>(res, opt.expectedSize); break;
+        case StorageKind::Hybrid: base = std::make_unique<HybridStorage>(res, opt.expectedSize); break;
     }
-    throw std::invalid_argument("StorageFactory::create : strategie inconnue");
+    if (!base) throw std::invalid_argument("StorageFactory::create : strategie inconnue");
+
+    // Decorator optionnel. La propriété est TRANSFÉRÉE au Decorator : si sa
+    // construction lève, `base` a déjà été déplacé dans le paramètre, et le
+    // unique_ptr de ce paramètre libère la stratégie. Il n'y a pas de fuite.
+    if (opt.instrumented) return std::make_unique<InstrumentedStorage>(std::move(base));
+    return base;
 }
 
 std::optional<StorageKind> StorageFactory::parse(std::string_view text) noexcept {
