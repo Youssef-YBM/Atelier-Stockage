@@ -1,0 +1,6 @@
+[C4 FIX] lien remontant en weak_ptr
+  zone.use_count()     = 1  (1 local seulement : weak_ptr ne compte pas)
+  capteur 1 -> zone 'A1-Nord'
+  objets vivants (dans la portee) = 4
+  objets vivants apres la portee  = 0  -> tout est libere
+OK

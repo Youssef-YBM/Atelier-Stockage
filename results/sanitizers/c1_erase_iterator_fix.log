@@ -1,0 +1,8 @@
+[C1 FIX] it = m.erase(it)  puis  std::erase_if
+supprime 2
+supprime 4
+supprime 6
+supprime 8
+supprime 10
+taille m1 = 5, taille m2 = 5 (5 supprimes)
+OK

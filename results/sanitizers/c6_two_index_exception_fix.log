@@ -1,0 +1,4 @@
+[C6 FIX] HybridStorage avec rollback
+  bad_alloc pendant l'insertion dans order_ -> rollback
+  size() = 1, validate() = true, allocations rendues : 1
+OK

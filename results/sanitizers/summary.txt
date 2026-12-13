@@ -2,3 +2,19 @@ Date      : 2026-12-13 22:55:31 UTC
 Compilo   : g++ (GCC) 15.3.0
 Noyau     : Linux 6.18.58.1-microsoft-standard-WSL2
 
+T09  suite complete ASan+UBSan+LSan : exit=0  100% tests passed, 0 tests failed out of 139
+
+c1_erase_iterator          fix exit=0    (aucun diagnostic)
+c1_erase_iterator          bug exit=1    ERROR: AddressSanitizer: heap-use-after-free on address 0x7605587e0070 at pc 0x00000040299b bp 0x7ffce805a5f0 
+c2_rehash_iterator         fix exit=0    (aucun diagnostic)
+c2_rehash_iterator         bug exit=134  Error: attempt to dereference a singular iterator.
+c3_dangling_observer       fix exit=0    (aucun diagnostic)
+c3_dangling_observer       bug exit=1    ERROR: AddressSanitizer: heap-use-after-free on address 0x77afc13e00d0 at pc 0x000000402c3f bp 0x7ffd4a73b0d0 
+c4_shared_cycle            fix exit=0    (aucun diagnostic)
+c4_shared_cycle            bug exit=1    ERROR: LeakSanitizer: detected memory leaks
+c5_pmr_lifetime            fix exit=0    (aucun diagnostic)
+c5_pmr_lifetime            bug exit=1    ERROR: AddressSanitizer: heap-use-after-free on address 0x6fe6565e1500 at pc 0x000000402a53 bp 0x7ffe3a398030 
+c6_two_index_exception     fix exit=0    (aucun diagnostic)
+c6_two_index_exception     bug exit=1    data.size() = 2, order.size() = 1  -> INVARIANT VIOLE
+c7_recursive_destruction   fix exit=0    (aucun diagnostic)
+c7_recursive_destruction   bug exit=1    ERROR: AddressSanitizer: stack-overflow on address 0x7ffef5440ff8 (pc 0x00000040127a bp 0x7ffef5441000 sp 0x7f

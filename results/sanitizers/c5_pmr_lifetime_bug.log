@@ -1,0 +1,50 @@
+=================================================================
+==738==ERROR: AddressSanitizer: heap-use-after-free on address 0x6fe6565e1500 at pc 0x000000402a53 bp 0x7ffe3a398030 sp 0x7ffe3a398028
+READ of size 4 at 0x6fe6565e1500 thread T0
+    #0 0x000000402a52 in main /src/audit/c5_pmr_lifetime.cpp:38
+    #1 0x71d6573afca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #2 0x71d6573afd64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #3 0x000000402200 in _start (/tmp/build-asan/audit_c5_pmr_lifetime_bug+0x402200)
+
+0x6fe6565e1500 is located 0 bytes inside of 4160-byte region [0x6fe6565e1500,0x6fe6565e2540)
+freed by thread T0 here:
+    #0 0x71d658042283 in operator delete(void*, unsigned long, std::align_val_t) (/usr/local/lib64/libasan.so.8+0x11c283)
+    #1 0x71d657e5051a in std::pmr::monotonic_buffer_resource::_M_release_buffers() (/usr/local/lib64/libstdc++.so.6+0x1a151a)
+
+previously allocated by thread T0 here:
+    #0 0x71d6580410db in operator new(unsigned long, std::align_val_t) (/usr/local/lib64/libasan.so.8+0x11b0db)
+    #1 0x71d657e50321 in std::pmr::monotonic_buffer_resource::_M_new_buffer(unsigned long, unsigned long) (/usr/local/lib64/libstdc++.so.6+0x1a1321)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /src/audit/c5_pmr_lifetime.cpp:38 in main
+Shadow bytes around the buggy address:
+  0x6fe6565e1280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x6fe6565e1300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x6fe6565e1380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x6fe6565e1400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x6fe6565e1480: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x6fe6565e1500:[fd]fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x6fe6565e1580: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x6fe6565e1600: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x6fe6565e1680: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x6fe6565e1700: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x6fe6565e1780: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==738==ABORTING
