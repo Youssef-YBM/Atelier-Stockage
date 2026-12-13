@@ -53,6 +53,8 @@ add_library(storage_core STATIC
   src/HybridStorage.cpp
   src/StorageFactory.cpp
   src/StorageEngine.cpp
+  src/CountingResource.cpp
+  src/InstrumentedStorage.cpp
 )
 target_include_directories(storage_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(storage_core PUBLIC ss_options)
@@ -84,6 +86,9 @@ if(SS_BUILD_TESTS)
     tests/test_contract.cpp
     tests/test_differential.cpp
     tests/test_engine.cpp
+    tests/test_faults.cpp
+    tests/test_pmr.cpp
+    tests/test_decorator.cpp
   )
   target_link_libraries(storage_tests PRIVATE storage_core GTest::gtest_main)
 
