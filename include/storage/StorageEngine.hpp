@@ -15,6 +15,8 @@
 //  pendante après une modification.
 //
 //  Copie : interdite (unique_ptr). Déplacement : autorisé (transfert de propriété).
+//  Un moteur « déplacé-depuis » ne possède plus de stratégie : on peut seulement
+//  le détruire ou lui affecter un autre moteur (règle habituelle en C++).
 // =============================================================================
 #pragma once
 
@@ -32,9 +34,9 @@ namespace storage {
 /// Critères de filtrage (F08) : un critère absent est ignoré, et les
 /// critères présents sont combinés par ET.
 struct SensorFilter {
-    std::optional<std::string> type;
-    std::optional<bool>        active;
-    std::optional<std::string> location;
+    std::optional<std::string> type{};
+    std::optional<bool>        active{};
+    std::optional<std::string> location{};
 };
 
 /// Statistiques (F09). Sur un moteur vide, toutes les moyennes valent 0

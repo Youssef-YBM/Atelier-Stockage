@@ -15,6 +15,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)    # pour clangd / IntelliSense
 
 option(SS_BUILD_TESTS "Construire les tests GoogleTest" ON)
 option(SS_SANITIZE    "Activer ASan + UBSan (Linux/WSL/Docker uniquement)" OFF)
+option(SS_PARANOID    "validate() apres chaque mutation (lent : O(n) par op)" OFF)
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Type de build" FORCE)
@@ -46,9 +47,24 @@ endif()
 add_library(storage_core STATIC
   src/Sensor.cpp
   src/Validator.cpp
+  src/SampleData.cpp
+  src/TreeStorage.cpp
+  src/HashStorage.cpp
+  src/HybridStorage.cpp
+  src/StorageFactory.cpp
+  src/StorageEngine.cpp
 )
 target_include_directories(storage_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(storage_core PUBLIC ss_options)
+if(SS_PARANOID)
+  target_compile_definitions(storage_core PRIVATE SS_PARANOID)
+endif()
+
+# -----------------------------------------------------------------------------
+#  Application console (démonstration)
+# -----------------------------------------------------------------------------
+add_executable(sensor_console app/main.cpp)
+target_link_libraries(sensor_console PRIVATE storage_core)
 
 # -----------------------------------------------------------------------------
 #  Tests
@@ -65,6 +81,9 @@ if(SS_BUILD_TESTS)
 
   add_executable(storage_tests
     tests/test_model.cpp
+    tests/test_contract.cpp
+    tests/test_differential.cpp
+    tests/test_engine.cpp
   )
   target_link_libraries(storage_tests PRIVATE storage_core GTest::gtest_main)
 

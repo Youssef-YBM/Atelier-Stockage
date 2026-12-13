@@ -12,7 +12,7 @@
       "name": "debug",
       "displayName": "Debug (tests, assertions, validate() actif)",
       "inherits": "base",
-      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "SS_PARANOID": "ON" }
     },
     {
       "name": "release",
