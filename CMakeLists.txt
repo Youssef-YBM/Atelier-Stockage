@@ -69,6 +69,22 @@ add_executable(sensor_console app/main.cpp)
 target_link_libraries(sensor_console PRIVATE storage_core)
 
 # -----------------------------------------------------------------------------
+#  Benchmarks (jamais sous sanitizers : les mesures n'auraient aucun sens)
+# -----------------------------------------------------------------------------
+if(NOT SS_SANITIZE)
+  add_executable(storage_bench bench/bench_main.cpp bench/Platform.cpp)
+  target_link_libraries(storage_bench PRIVATE storage_core)
+  if(WIN32)
+    target_link_libraries(storage_bench PRIVATE psapi powrprof)   # mémoire processus, plan d'alimentation
+  endif()
+  # Type de build et options EFFECTIVES, recopiés dans run_info.txt
+  string(TOUPPER "${CMAKE_BUILD_TYPE}" _ss_bt)
+  target_compile_definitions(storage_bench PRIVATE
+    SS_BUILD_TYPE="${CMAKE_BUILD_TYPE}"
+    SS_CXX_FLAGS="${CMAKE_CXX_FLAGS} ${CMAKE_CXX_FLAGS_${_ss_bt}}")
+endif()
+
+# -----------------------------------------------------------------------------
 #  M03 : exemple distinct shared_ptr / weak_ptr
 # -----------------------------------------------------------------------------
 add_executable(shared_weak_demo examples/shared_weak_demo.cpp)
