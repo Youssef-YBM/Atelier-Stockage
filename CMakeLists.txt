@@ -69,6 +69,46 @@ add_executable(sensor_console app/main.cpp)
 target_link_libraries(sensor_console PRIVATE storage_core)
 
 # -----------------------------------------------------------------------------
+#  M03 : exemple distinct shared_ptr / weak_ptr
+# -----------------------------------------------------------------------------
+add_executable(shared_weak_demo examples/shared_weak_demo.cpp)
+target_link_libraries(shared_weak_demo PRIVATE storage_core)
+
+# -----------------------------------------------------------------------------
+#  Audit mémoire C1–C8
+#   audit_cX      : version CORRIGÉE (toujours construite, sans UB)
+#   audit_cX_bug  : version BOGUÉE (-DAUDIT_BUG), seulement si SS_AUDIT_BUGS=ON.
+#                   Comportement indéfini VOLONTAIRE : à exécuter sous sanitizers.
+# -----------------------------------------------------------------------------
+option(SS_AUDIT_BUGS "Construire aussi les versions boguees des cas d'audit" OFF)
+find_package(Threads REQUIRED)
+
+set(SS_AUDIT_CASES
+  c1_erase_iterator c2_rehash_iterator c3_dangling_observer c4_shared_cycle
+  c5_pmr_lifetime c6_two_index_exception c7_recursive_destruction c8_data_race)
+
+foreach(case IN LISTS SS_AUDIT_CASES)
+  set(variants audit_${case})
+  if(SS_AUDIT_BUGS)
+    list(APPEND variants audit_${case}_bug)
+  endif()
+  foreach(target IN LISTS variants)
+    add_executable(${target} audit/${case}.cpp)
+    target_link_libraries(${target} PRIVATE storage_core Threads::Threads)
+    if(target MATCHES "_bug$")
+      target_compile_definitions(${target} PRIVATE AUDIT_BUG)
+    endif()
+  endforeach()
+endforeach()
+
+# C2 : le bug n'est pas un accès mémoire invalide (ASan ne le voit pas). Il est
+# détecté par les itérateurs vérifiés de libstdc++ (_GLIBCXX_DEBUG). Ce fichier
+# n'échange aucun conteneur avec storage_core, donc le changement d'ABI est sans risque.
+if(SS_AUDIT_BUGS AND NOT MSVC)
+  target_compile_definitions(audit_c2_rehash_iterator_bug PRIVATE _GLIBCXX_DEBUG)
+endif()
+
+# -----------------------------------------------------------------------------
 #  Tests
 # -----------------------------------------------------------------------------
 if(SS_BUILD_TESTS)
