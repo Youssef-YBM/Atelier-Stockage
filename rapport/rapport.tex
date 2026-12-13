@@ -1,0 +1,1285 @@
+% =============================================================================
+%  Rapport technique — Moteur de stockage en mémoire pour capteurs (C++20)
+%  Auteur : ERRAMI YOUSSEF
+%  Compilation : pdflatex rapport.tex (2 passes, pour la table des matières)
+%                ou Overleaf (importer le dossier rapport/ entier)
+%  Toutes les valeurs numériques proviennent de
+%  results/bench_20261213_231034/ (summary.csv, memory.csv, run_info.txt)
+%  et de results/sanitizers/ : aucune valeur n'est inventée.
+% =============================================================================
+\documentclass[11pt,a4paper]{report}
+
+% ---------------------------------------------------------------- Langue -----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage[french]{babel}
+
+% ---------------------------------------------------------------- Mise en page
+\usepackage[a4paper,margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\setstretch{1.08}
+\setlength{\parskip}{0.45em}
+
+% ---------------------------------------------------------------- Contenu ----
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=ssblue},format=hang}
+\usepackage{enumitem}
+\setlist{itemsep=0.15em,topsep=0.3em}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.multipart,babel}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+% ---------------------------------------------------------------- Couleurs ---
+\definecolor{ssblue}{RGB}{30,58,95}
+\definecolor{ssteal}{RGB}{0,128,128}
+\definecolor{sslight}{RGB}{234,241,248}
+\definecolor{ssgray}{RGB}{110,110,110}
+\definecolor{codebg}{RGB}{247,248,250}
+\definecolor{cTree}{RGB}{31,119,232}
+\definecolor{cHash}{RGB}{245,110,40}
+\definecolor{cHyb}{RGB}{0,170,140}
+
+\hypersetup{colorlinks=true,linkcolor=ssblue,urlcolor=ssteal,citecolor=ssblue,
+  pdftitle={Moteur de stockage en memoire pour capteurs - C++20},
+  pdfauthor={ERRAMI YOUSSEF}}
+
+% ---------------------------------------------------------------- Macros -----
+\newcommand{\Auteur}{ERRAMI YOUSSEF}
+\newcommand{\Filiere}{Filière ILISI --- 2\textsuperscript{e} année du cycle ingénieur}
+\newcommand{\Module}{C++ avancé, STL et conception logicielle}
+\newcommand{\Etablissement}{[Nom de l'établissement]}   % <-- à compléter
+\newcommand{\Encadrant}{[Nom de l'encadrant]}            % <-- à compléter
+\newcommand{\Depot}{https://github.com/Youssef-YBM/Atelier-Stockage}
+\newcommand{\Campagne}{\texttt{bench\_20261213\_231034}}
+\newcommand{\cpp}{C\texttt{++}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\ns}{\,ns}
+\newcommand{\us}{\,\textmu s}
+\newcommand{\ms}{\,ms}
+
+% Encadrés
+\newtcolorbox{constat}[1][]{enhanced,breakable,colback=sslight,colframe=ssblue,
+  boxrule=0.6pt,left=6pt,right=6pt,top=4pt,bottom=4pt,arc=2pt,
+  fonttitle=\bfseries\small,title={#1}}
+\newtcolorbox{choix}[1][]{enhanced,breakable,colback=white,colframe=ssteal,
+  boxrule=0.6pt,leftrule=3pt,left=6pt,right=6pt,top=4pt,bottom=4pt,arc=0pt,
+  fonttitle=\bfseries\small,coltitle=ssteal,colbacktitle=white,title={#1}}
+
+% Titres
+\titleformat{\chapter}[hang]{\Huge\bfseries\color{ssblue}}
+  {\thechapter\hspace{0.6em}\textcolor{ssteal}{|}}{0.6em}{}
+\titlespacing*{\chapter}{0pt}{-10pt}{18pt}
+\titleformat{\section}{\Large\bfseries\color{ssblue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{ssblue!85!black}}{\thesubsection}{0.7em}{}
+
+% En-têtes
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ssgray}Moteur de stockage en mémoire --- \cpp20}
+\fancyhead[R]{\small\color{ssgray}\Auteur}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% Code
+\lstdefinestyle{cpp}{language=C++,basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg},frame=single,rulecolor=\color{black!15},
+  keywordstyle=\color{ssblue}\bfseries,commentstyle=\color{ssgray}\itshape,
+  stringstyle=\color{ssteal},numbers=left,numberstyle=\tiny\color{ssgray},
+  numbersep=6pt,xleftmargin=14pt,breaklines=true,columns=fullflexible,
+  keepspaces=true,showstringspaces=false,tabsize=4,
+  morekeywords={noexcept,override,final,nullptr,constexpr,try_emplace},
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {à}{{\`a}}1 {ê}{{\^e}}1 {ç}{{\c c}}1
+           {É}{{\'E}}1 {ô}{{\^o}}1 {î}{{\^i}}1 {ù}{{\`u}}1}
+\lstset{style=cpp}
+
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}r}
+
+% =============================================================================
+\begin{document}
+
+% ----------------------------------------------------------- Page de garde ---
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[ssblue] (current page.north west) rectangle ([yshift=-5.2cm]current page.north east);
+  \fill[ssteal] ([yshift=-5.2cm]current page.north west) rectangle ([yshift=-5.45cm]current page.north east);
+  \node[anchor=north west,text=white,font=\large\bfseries,align=left]
+    at ([xshift=2.3cm,yshift=-1.4cm]current page.north west)
+    {\Etablissement\\[2pt]\normalfont\normalsize \Filiere\\[2pt]\normalfont\normalsize Module : \Module};
+  \fill[ssblue] (current page.south west) rectangle ([yshift=1.2cm]current page.south east);
+  \node[text=white,font=\small] at ([yshift=0.6cm]current page.south)
+    {Rapport technique --- Projet \cpp{} avancé --- Décembre 2026};
+\end{tikzpicture}
+
+\vspace*{5.2cm}
+\begin{center}
+  {\color{ssteal}\large\bfseries RAPPORT TECHNIQUE}\\[0.6cm]
+  {\color{ssblue}\fontsize{26}{32}\selectfont\bfseries Conception, sécurisation\\[4pt]
+   et évaluation d'un moteur\\[4pt] de stockage en mémoire}\\[0.5cm]
+  {\Large\color{ssgray} Gestion de capteurs connectés en \cpp20}\\[0.4cm]
+  \begin{tikzpicture}
+    \draw[ssteal,line width=1.2pt] (0,0) -- (6,0);
+  \end{tikzpicture}\\[0.8cm]
+
+  {\large Stratégies \textcolor{cTree}{\textbf{Tree}} (\code{std::map}) ---
+   \textcolor{cHash}{\textbf{Hash}} (\code{std::unordered\_map}) ---
+   \textcolor{cHyb}{\textbf{Hybrid}} (deux index)}\\[0.25cm]
+  {\normalsize Strategy $\cdot$ Factory $\cdot$ Facade $\cdot$ Decorator $\cdot$ RAII $\cdot$
+   \code{std::pmr} $\cdot$ Sanitizers $\cdot$ Benchmarks reproductibles}\\[1.6cm]
+
+  \begin{tabular}{rl}
+    \textbf{Réalisé par :} & \textsc{\Auteur} \\[3pt]
+    \textbf{Encadré par :} & \Encadrant \\[3pt]
+    \textbf{Dépôt GitHub :} & \href{\Depot}{\texttt{github.com/Youssef-YBM/Atelier-Stockage}} \\[3pt]
+    \textbf{Machine de mesure :} & MSI Stealth GS66 12UGS --- Intel Core i7-12700H \\
+                           & 16\,Go DDR5 --- NVIDIA RTX 3070 Ti 8\,Go --- Windows 11 Pro \\
+  \end{tabular}
+\end{center}
+\vfill
+\end{titlepage}
+
+% ---------------------------------------------------------------- Résumé -----
+\pagenumbering{roman}
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+Ce rapport présente la conception, l'implémentation, la validation et l'évaluation
+expérimentale d'un moteur clé-valeur en mémoire destiné à une plateforme de supervision
+de capteurs (vitesse, débit, taux d'occupation). Le moteur offre trois stratégies
+interchangeables à l'exécution, avec le même contrat fonctionnel :
+\textbf{Tree} (\code{std::pmr::map}), \textbf{Hash} (\code{std::pmr::unordered\_map})
+et \textbf{Hybrid}. La stratégie Hybrid associe un index haché propriétaire et un
+index ordonné observateur, sans dupliquer les objets.
+
+L'architecture applique les patrons \emph{Strategy}, \emph{Factory}, \emph{Facade} et
+\emph{Decorator}. La gestion des ressources repose entièrement sur RAII et
+\code{std::unique\_ptr}. Les invariants du moteur hybride sont protégés par un
+\emph{rollback} qui donne la garantie forte d'exception. Une ressource
+\code{std::pmr} instrumentée compte les allocations et injecte des pannes.
+
+La validation compte \textbf{139 tests GoogleTest}, tous réussis sous
+AddressSanitizer, UndefinedBehaviorSanitizer et LeakSanitizer. S'y ajoutent
+\textbf{huit cas d'audit mémoire} (C1--C8) : chaque défaut est reproduit, détecté
+par l'outil adapté, puis corrigé. La campagne de benchmarks (10 expériences,
+$N$ de $10^3$ à $10^6$, 10 répétitions, \textbf{2\,960 mesures réelles, 0 checksum
+faux}) montre trois résultats :
+\begin{itemize}
+  \item le hachage domine la recherche exacte (42,8\ns contre 956,2\ns pour l'arbre à $N=10^6$) ;
+  \item l'arbre domine la recherche par intervalle (4,1\us contre 62,3\ms) ;
+  \item le moteur hybride obtient le meilleur temps sur une charge de supervision
+  réaliste (314,6\ns/op contre 1\,374,9\ns pour Tree et environ 3\ms pour Hash), pour un
+  surcoût mémoire mesuré de \textbf{48 octets par élément}.
+\end{itemize}
+
+\vspace{0.5em}
+\noindent\textbf{Mots-clés :} \cpp20, STL, \code{std::map}, \code{std::unordered\_map},
+design patterns, RAII, garantie d'exception, \code{std::pmr}, sanitizers, benchmarking,
+localité mémoire.
+
+\vspace{1em}
+\noindent\textbf{Code source :} \url{\Depot}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\cleardoublepage
+\pagenumbering{arabic}
+
+% =============================================================================
+\chapter{Introduction}
+% =============================================================================
+
+\section{Contexte et problématique}
+Une plateforme de supervision reçoit en continu des mesures de capteurs routiers :
+vitesse moyenne, débit et taux d'occupation. Elle doit garder en mémoire la
+\emph{dernière} valeur de chaque capteur et répondre à trois types de requêtes :
+\begin{itemize}
+  \item des \textbf{recherches exactes} très fréquentes (\og quel est l'état du capteur 4\,217 ? \fg) ;
+  \item des \textbf{mises à jour} fréquentes (arrivée d'une nouvelle mesure) ;
+  \item des \textbf{consultations ordonnées par intervalle} d'identifiants (\og tous les capteurs de 1\,000 à 1\,200 \fg).
+\end{itemize}
+Aucune structure de la STL n'est optimale pour les trois à la fois. \code{std::map}
+garde l'ordre, mais chaque accès coûte $O(\log n)$. \code{std::unordered\_map} offre
+un accès moyen en $O(1)$, mais perd l'ordre. Le projet doit donc \textbf{comparer
+ces choix de façon mesurable}, puis proposer une troisième voie (le moteur hybride)
+et en quantifier le coût.
+
+\section{Objectifs}
+\begin{enumerate}
+  \item Concevoir un moteur clé-valeur \textbf{extensible} : trois stratégies, un même contrat, changement de stratégie à chaud sans perte de données.
+  \item Le rendre \textbf{sûr} : aucune fuite, aucun pointeur pendant, aucun comportement indéfini ; invariants préservés même en cas d'exception.
+  \item Le rendre \textbf{mesurable} : instrumentation (Decorator, ressource \code{pmr}) et campagne de benchmarks reproductible.
+  \item \textbf{Justifier} chaque choix (structures, patrons, allocateurs) par des arguments théoriques \emph{et} par des mesures réelles.
+\end{enumerate}
+
+\section{Contributions et organisation du rapport}
+Le dépôt \href{\Depot}{\texttt{Atelier-Stockage}} contient environ 5\,400 lignes :
+\cpp20, CMake, scripts PowerShell, Bash et Python. On y trouve la bibliothèque
+\code{storage\_core}, une console de démonstration, 139 tests, 8 cas d'audit, un
+programme de benchmark et les résultats bruts.
+
+Le chapitre~\ref{ch:analyse} analyse les besoins. Le chapitre~\ref{ch:archi} présente
+l'architecture et les patrons. Le chapitre~\ref{ch:strat} détaille les trois
+stratégies. Le chapitre~\ref{ch:memoire} traite la mémoire, la durée de vie et les
+exceptions, et le chapitre~\ref{ch:pmr} les allocateurs. Les chapitres~\ref{ch:tests}
+et~\ref{ch:audit} couvrent la validation et l'audit mémoire. Les
+chapitres~\ref{ch:protocole} et~\ref{ch:resultats} décrivent le protocole expérimental
+et analysent les résultats. Le rapport se termine par une synthèse, les limites du
+travail et une conclusion.
+
+% =============================================================================
+\chapter{Analyse des besoins}\label{ch:analyse}
+% =============================================================================
+
+\section{Modèle de données}
+Le projet réunit les deux cahiers des charges reçus. La version simplifiée
+définit un capteur complet (nom, localisation, type, état). La version avancée
+définit les mesures \code{SensorData}. Le choix retenu est \textbf{un seul
+enregistrement \code{Sensor}} qui contient les deux ensembles de champs. C'est un
+type \emph{valeur} (agrégat copiable et déplaçable), avec une égalité générée par le
+compilateur (\code{operator== = default}) et \code{sizeof(Sensor) = 152} octets.
+
+\begin{table}[H]
+\centering\small
+\caption{Modèle de données \code{Sensor} et règles de validation}
+\label{tab:modele}
+\begin{tabularx}{\textwidth}{@{}l l L@{}}
+\toprule
+\textbf{Champ} & \textbf{Type \cpp} & \textbf{Règle de validation (\code{Validator})} \\
+\midrule
+\code{id}        & \code{int}           & $> 0$, unique (clé) \\
+\code{name}, \code{location} & \code{std::string} & non vide, au plus 64 caractères \\
+\code{type}      & \code{std::string}   & $\in$ \{\code{speed}, \code{flow}, \code{occupancy}, \code{mixed}\} \\
+\code{speed}     & \code{double}        & fini, $[0,\,300]$ km/h \\
+\code{flow}      & \code{double}        & fini, $[0,\,10\,000]$ véhicules/h \\
+\code{occupancy} & \code{double}        & fini, $[0,\,100]$ \% \\
+\code{value}     & \code{double}        & fini (dernière mesure principale) \\
+\code{timestamp} & \code{std::int64\_t} & $\geq 0$ (epoch, ms) \\
+\code{active}    & \code{bool}          & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{choix}[Choix : tester \code{std::isfinite} avant les bornes]
+Une comparaison seule ne suffit pas : \code{NaN} rend toutes les comparaisons
+fausses, donc un test de la forme \code{!(x < lo) \&\& !(x > hi)} laisserait
+passer un \code{NaN}. Le validateur teste donc \code{std::isfinite(x)} en premier.
+Le validateur renvoie \emph{tous} les problèmes d'un coup, pas seulement le premier.
+Le message de \code{InvalidSensorError} est ainsi directement exploitable par l'utilisateur.
+\end{choix}
+
+\section{Exigences fonctionnelles}
+\begin{table}[H]
+\centering\small
+\caption{Couverture des exigences fonctionnelles}
+\label{tab:fonctions}
+\begin{tabularx}{\textwidth}{@{}l l L@{}}
+\toprule
+\textbf{Code} & \textbf{Fonction} & \textbf{Réalisation} \\
+\midrule
+F01 & Ajouter / \code{put} & \code{add()} (strict, \code{DuplicateKeyError}) et \code{put()} (insère ou remplace) \\
+F02 & Rechercher & \code{find(id)} $\rightarrow$ \code{std::optional<Sensor>} (copie sûre) \\
+F03 & Modifier & \code{update(id, SensorPatch)} : copier, modifier, valider, publier \\
+F04 & Supprimer & \code{remove(id)} \\
+F05--F06 & Afficher / parcours ordonné & \code{all()}, \code{allOrdered()} via \code{forEach} / \code{forEachOrdered} \\
+F07 & Intervalle & \code{range(lo, hi)} inclusif, vide si $lo > hi$ \\
+F08 & Filtrage & \code{filter(\{type, active, location\})} : critères combinés par ET \\
+F09 & Statistiques & total, actifs/inactifs, moyennes (pas de division par zéro) \\
+F10 & Réinitialisation & \code{reset()} : nouvelle instance, l'ancienne est détruite (buckets compris) \\
+F11 & Changement de stratégie & \code{switchStrategy(kind)} : migration avec garantie forte \\
+F12 & Benchmark / métriques & \code{storage\_bench} (B01--B10) et \code{InstrumentedStorage} \\
+---  & \code{validate} & cohérence interne des index (vérifiée par les tests et en mode \code{SS\_PARANOID}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Exigences non fonctionnelles}
+\begin{itemize}
+  \item \textbf{Langage et build :} \cpp20 strict (\code{CMAKE\_CXX\_EXTENSIONS OFF}), CMake $\geq 3.20$, presets \code{debug}, \code{release} et \code{asan}.
+  \item \textbf{Sûreté :} pas de \code{new}/\code{delete} dans la logique métier ; aucun défaut signalé par les sanitizers.
+  \item \textbf{Mesurabilité :} au moins 7 répétitions (10 ici), médiane et dispersion, résultats bruts conservés, aucune valeur inventée.
+\end{itemize}
+
+% =============================================================================
+\chapter{Architecture et conception}\label{ch:archi}
+% =============================================================================
+
+\section{Vue d'ensemble}
+L'architecture suit le schéma imposé : \emph{Application console} $\rightarrow$
+\code{StorageEngine} (Facade) $\rightarrow$ \code{IStorage} (Strategy) $\rightarrow$
+implémentations. La figure~\ref{fig:uml} en donne le diagramme de classes ; la source
+PlantUML complète se trouve dans \code{docs/uml\_class.puml}.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  cls/.style={draw=ssblue,fill=white,rectangle split,rectangle split parts=2,
+     rectangle split part fill={sslight,white},font=\scriptsize,align=left,
+     inner sep=3pt,minimum width=3.4cm},
+  realize/.style={dashed,-{Triangle[open,length=2.2mm,width=2.2mm]},ssblue},
+  inherit/.style={-{Triangle[open,length=2.2mm,width=2.2mm]},ssblue},
+  compo/.style={{Diamond[fill=ssblue,length=2.6mm,width=1.8mm]}-{Stealth[length=1.8mm]},ssblue},
+  aggr/.style={{Diamond[open,length=2.6mm,width=1.8mm]}-{Stealth[length=1.8mm]},ssteal,dashed},
+  dep/.style={dashed,-{Stealth[length=1.8mm]},ssgray},
+  lab/.style={font=\tiny,text=ssgray,fill=white,inner sep=1pt}]
+
+\node[cls] (app) at (0,3.1) {\textbf{ConsoleApp}\nodepart{second}+run() : int};
+
+\node[cls] (eng) at (0,0) {\centering\textbf{StorageEngine} \textit{«Facade»}
+ \nodepart{second}-kind\_ : StorageKind\\-storage\_ : unique\_ptr<IStorage>\\
+ +add / put / find / update / remove\\+range / filter / stats\\+reset() \quad +switchStrategy(k)};
+
+\node[cls] (fac) at (-8,0) {\textbf{StorageFactory} \textit{«Factory»}
+ \nodepart{second}+\underline{create(kind, opt)} : unique\_ptr<IStorage>\\+\underline{parse(text)} : optional<StorageKind>};
+
+\node[cls] (val) at (8,0) {\textbf{Validator}
+ \nodepart{second}+\underline{check(s)} \quad (lève InvalidSensorError)\\+\underline{problems(s)} : vector<string>};
+
+\node[cls] (ist) at (0,-4.3) {\textbf{IStorage} \textit{«interface, Strategy»}
+ \nodepart{second}+put / add / update / erase\\+get(id) : const Sensor* \quad (observateur)\\
+ +range(lo,hi) : vector<int>\\+forEach / forEachOrdered(visitor)\\+size / clear / validate / name};
+
+\node[cls] (tree) at (-10.5,-9) {\textbf{TreeStorage}
+ \nodepart{second}-data\_ : pmr::map<int,Sensor>};
+\node[cls] (hash) at (-5.6,-9) {\textbf{HashStorage}
+ \nodepart{second}-data\_ : pmr::unordered\_map<int,Sensor>};
+\node[cls] (hyb) at (0.2,-9) {\textbf{HybridStorage}
+ \nodepart{second}-data\_ : pmr::unordered\_map<int,Sensor>\\-order\_ : pmr::map<int,Sensor*>\\
+ \textit{inv. : keys(data\_) = keys(order\_)}\\\textit{\phantom{inv. : }order\_[k] = \&data\_[k]}};
+\node[cls] (ins) at (6.6,-9) {\textbf{InstrumentedStorage} \textit{«Decorator»}
+ \nodepart{second}-inner\_ : unique\_ptr<IStorage>\\-metrics\_ : StorageMetrics\\+metrics()};
+
+\node[cls] (sen) at (-8,-13.3) {\textbf{Sensor} \textit{«struct»}
+ \nodepart{second}id, name, location, type\\speed, flow, occupancy, value\\timestamp, active};
+\node[cls] (mr) at (1,-13.3) {\textbf{std::pmr::memory\_resource}
+ \nodepart{second}\textit{do\_allocate / do\_deallocate}};
+\node[cls] (cr) at (8,-13.3) {\textbf{CountingResource}
+ \nodepart{second}-upstream\_ : memory\_resource*\\-stats\_ : AllocStats\\+failAfter(n) \quad +disarm()};
+
+\draw[dep] (app) -- node[lab,right]{utilise} (eng);
+\draw[compo] (eng.south) -- node[lab,right]{possède (unique\_ptr)} (ist.north);
+\draw[dep] (eng) -- node[lab,above]{crée via} (fac);
+\draw[dep] (eng) -- node[lab,above]{valide avant écriture} (val);
+\draw[dep] (fac.south) |- node[lab,pos=0.25,left]{«create»} ($(ist.west)+(0,0.3)$);
+
+\draw[realize] (tree.north) -- ($(ist.south)+(-1.8,0)$);
+\draw[realize] (hash.north) -- ($(ist.south)+(-0.7,0)$);
+\draw[realize] (hyb.north) -- ($(ist.south)+(0.3,0)$);
+\draw[realize] (ins.north) -- ($(ist.south)+(1.4,0)$);
+\draw[compo] (ins.east) -- ++(0.6,0) |- node[lab,pos=0.75,above]{enveloppe (unique\_ptr)} (ist.east);
+
+\draw[compo] (tree.south) |- node[lab,pos=0.7,above]{*} ($(sen.west)+(0,0.4)$);
+\draw[compo] (hash.south) -- node[lab,right]{*} ($(sen.north)+(1.6,0)$);
+\draw[compo] ($(hyb.south)+(-1,0)$) -- node[lab,left,pos=0.4]{data\_ (propriétaire)} ($(sen.north east)+(-0.2,-0.3)$);
+\draw[aggr] ($(hyb.south)+(-0.3,0)$) -- node[lab,right,pos=0.55]{order\_ (observateur)} ($(sen.east)+(0,-0.2)$);
+\draw[dep] ($(hyb.south)+(0.9,0)$) -- node[lab,right]{alloue via} (mr.north);
+\draw[inherit] (cr.west) -- (mr.east);
+\draw[aggr] (cr.south) -- ++(0,-0.5) -| node[lab,pos=0.25,below]{upstream} (mr.south);
+\end{tikzpicture}}
+\caption{Diagramme de classes simplifié (relations de propriété explicites)}
+\label{fig:uml}
+\end{figure}
+
+\section{Patrons de conception et compromis}
+\begin{table}[H]
+\centering\small
+\caption{Rôle concret et compromis de chaque patron}
+\label{tab:patterns}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l L L@{}}
+\toprule
+\textbf{Patron} & \textbf{Rôle dans le moteur} & \textbf{Compromis (mesuré quand c'est possible)} \\
+\midrule
+Strategy & \code{IStorage} : Tree, Hash et Hybrid sont interchangeables à l'exécution (F11) avec un contrat identique, vérifié par des tests paramétrés & Un appel virtuel par opération. Mesuré en B07 : \textbf{+2,5\,\% à +5,8\,\%} à $N=10^6$, négligeable devant les défauts de cache \\
+Factory & \code{StorageFactory::create} renvoie \code{unique\_ptr<IStorage>} : propriété explicite, point unique où l'on règle la ressource \code{pmr}, le \code{reserve()} et le Decorator & Un \code{switch} à modifier pour chaque nouvelle stratégie. Au-delà de 3 stratégies, on passerait à un registre \\
+Facade & \code{StorageEngine} : validation avant écriture, copies sûres en sortie, F08, F09 et F11 écrits \emph{une seule fois} pour les 3 stratégies & Une couche de plus. Les copies renvoyées coûtent une allocation, mais suppriment tout risque de pointeur pendant chez le client \\
+Decorator & \code{InstrumentedStorage} compte et chronomètre chaque opération sans modifier une ligne des stratégies (principe ouvert/fermé) & Deux appels à \code{steady\_clock::now()} (28\ns chacun) par opération. Mesuré en B06 : de +55\ns ($N=10^3$) à +360\ns ($N=10^6$) sur \code{get} haché (§\ref{sec:b06}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Contrat commun \texttt{IStorage}}
+Toutes les stratégies respectent le même contrat. Les tests \code{StorageContract}
+le vérifient trois fois, une fois par stratégie. Quelques décisions sont importantes :
+\begin{itemize}
+  \item \code{get()} renvoie un \textbf{pointeur observateur} (\code{const Sensor*}, \code{nullptr} si la clé est absente) : il n'y a ni copie ni exception sur le chemin le plus fréquent. En contrepartie, ce pointeur ne doit pas survivre à une mutation (cas C3). La Facade ne l'expose jamais : elle renvoie \code{std::optional<Sensor>}.
+  \item \code{range()} renvoie des \textbf{identifiants} triés, et non des pointeurs : un résultat stocké ne peut pas devenir pendant.
+  \item Les parcours prennent un \code{FunctionRef}, une vue non propriétaire de deux pointeurs (testée par \code{FunctionRef.NeFaitQueDeuxPointeurs}) : pas d'allocation, contrairement à \code{std::function}.
+  \item L'interface est \textbf{non copiable et non déplaçable}. Cela évite le \emph{slicing}, et surtout la copie d'une \code{HybridStorage}, dont les pointeurs désigneraient les objets de l'original.
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\caption{Complexités théoriques par stratégie ($k$ = taille du résultat)}
+\label{tab:complexites}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Opération} & \textcolor{cTree}{\textbf{Tree}} & \textcolor{cHash}{\textbf{Hash}} & \textcolor{cHyb}{\textbf{Hybrid}} \\
+\midrule
+\code{get}          & $O(\log n)$ & $O(1)$ moyen & $O(1)$ moyen \\
+\code{put} (insertion) & $O(\log n)$ & $O(1)$ amorti & $O(1) + O(\log n)$ \\
+\code{erase}        & $O(\log n)$ & $O(1)$ moyen & $O(1) + O(\log n)$ \\
+\code{range(lo,hi)} & $O(\log n + k)$ & $O(n) + O(k \log k)$ & $O(\log n + k)$ \\
+parcours ordonné    & $O(n)$ & $O(n \log n)$ (tri) & $O(n)$ \\
+mémoire / élément   & 1 nœud & 1 nœud + buckets & 2 nœuds + buckets \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================================
+\chapter{Les trois stratégies de stockage}\label{ch:strat}
+% =============================================================================
+
+\section{TreeStorage et HashStorage}
+\textbf{TreeStorage} enveloppe un \code{std::pmr::map<int, Sensor>} (arbre rouge-noir).
+L'intervalle s'obtient par \code{lower\_bound(lo)} et \code{upper\_bound(hi)}, en
+$O(\log n + k)$.
+
+\textbf{HashStorage} enveloppe un \code{std::pmr::unordered\_map<int, Sensor>}. Sans
+ordre, \code{range()} doit examiner \emph{toutes} les clés puis trier le résultat, et
+le parcours ordonné trie un vecteur de \emph{pointeurs} (8 octets) plutôt que des copies
+de \code{Sensor} (152 octets). Ce coût est volontaire : il matérialise le compromis
+étudié. Pour un élément unique, \code{try\_emplace} offre déjà la garantie forte.
+
+\section{HybridStorage : deux index sur les mêmes objets}
+\begin{choix}[Choix : \code{unordered\_map} propriétaire + \code{map<int, Sensor*>} observateur]
+Chaque élément d'un \code{unordered\_map} vit dans son \textbf{propre nœud}. Un
+\emph{rehash} réalloue le tableau de buckets mais \textbf{ne déplace pas les nœuds}.
+Les pointeurs \code{Sensor*} de l'index ordonné restent donc valides tant que
+l'élément n'est pas effacé : l'adresse est stable sans indirection supplémentaire.
+Le test \code{AdresseStableApresInsertionsMassives} le vérifie.
+
+\textbf{Alternatives écartées :}
+\begin{itemize}
+  \item \code{unordered\_map<int, unique\_ptr<Sensor>>} : adresses stables aussi, mais une allocation et une indirection de plus par élément ;
+  \item index ordonné propriétaire (\code{map<int,Sensor>}) + \code{unordered\_map<int,Sensor*>} : correct, mais \code{get}, l'opération la plus fréquente, paierait alors une indirection ;
+  \item \code{std::vector} trié : $O(n)$ par insertion, et adresses instables après réallocation ;
+  \item \code{shared\_ptr} dans les deux index : propriété partagée injustifiée et compteurs atomiques.
+\end{itemize}
+\end{choix}
+
+\noindent Les \textbf{invariants}, vérifiés par \code{validate()} après chaque mutation
+en mode \code{SS\_PARANOID} et dans tous les tests, sont les suivants :
+\begin{itemize}
+  \item[(I1)] \code{data\_.size() == order\_.size()} ;
+  \item[(I2)] pour tout couple $(k,p)$ de \code{order\_} : \code{data\_} contient $k$, $p = \&\,$\code{data\_[k]} et $p\rightarrow$\code{id}$\,= k$.
+\end{itemize}
+(I1) et (I2) impliquent que les deux ensembles de clés sont identiques. L'\textbf{ordre
+de déclaration} des membres (\code{data\_} puis \code{order\_}) fait que les
+observateurs sont détruits \emph{avant} les propriétaires. \code{erase} et \code{clear}
+respectent le même ordre : aucun pointeur pendant n'existe, même transitoirement.
+
+\begin{lstlisting}[caption={Insertion hybride avec rollback (garantie forte, cas C6)},label=lst:insertnew]
+void HybridStorage::insertNew(const Sensor& s) {
+    // Etape 1 : index proprietaire. Si cela leve, rien n'a change.
+    auto [it, inserted] = data_.try_emplace(s.id, s);
+    try {
+        // Etape 2 : index ordonne (peut lever bad_alloc).
+        order_.emplace(s.id, &it->second);
+    } catch (...) {
+        data_.erase(it);   // rollback : erase(iterator) ne leve jamais
+        throw;             // l'etat est exactement celui d'avant l'appel
+    }
+}
+\end{lstlisting}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize,
+  part/.style={draw=ssblue,fill=sslight,minimum width=2.3cm,minimum height=0.8cm,align=center},
+  call/.style={-{Stealth[length=2mm]},ssblue},
+  ret/.style={dashed,-{Stealth[length=2mm]},ssgray},
+  bad/.style={-{Stealth[length=2mm]},red!70!black},
+  lbl/.style={fill=white,inner sep=1pt}]
+\foreach \x/\n/\lab in {0/C/Client,3.2/E/{StorageEngine\\«Facade»},6.4/V/Validator,
+                     9.6/H/HybridStorage,12.8/D/{data\_\\unordered\_map},16/O/{order\_\\map<int,Sensor*>}}{
+  \node[part] (\n) at (\x,0) {\lab};
+  \draw[ssgray!60,dashed] (\n.south) -- (\x,-12.2);
+}
+\draw[call] (0,-1.1) -- node[lbl,above]{1. put(s)} (3.2,-1.1);
+\draw[call] (3.2,-1.7) -- node[lbl,above]{2. check(s)} (6.4,-1.7);
+\draw[ret]  (6.4,-2.3) -- node[lbl,above]{ok (sinon InvalidSensorError, rien modifié)} (3.2,-2.3);
+\draw[call] (3.2,-2.9) -- node[lbl,above]{3. put(s)} (9.6,-2.9);
+\draw[call] (9.6,-3.5) -- node[lbl,above]{4. try\_emplace(id, s)} (12.8,-3.5);
+\draw[ret]  (12.8,-4.1) -- node[lbl,above]{(it, inserted)} (9.6,-4.1);
+\draw[call] (9.6,-4.7) -- node[lbl,above]{5. emplace(id, \&it->second)} (16,-4.7);
+
+\draw[red!60!black,rounded corners=2pt] (8.6,-5.2) rectangle (17.2,-8.9);
+\node[anchor=north west,fill=red!8,draw=red!60!black,inner sep=2pt] at (8.6,-5.2) {\textbf{alt} bad\_alloc à l'étape 5};
+\draw[bad] (16,-6.1) -- node[lbl,above]{throw bad\_alloc} (9.6,-6.1);
+\draw[call] (9.6,-6.8) -- node[lbl,above]{6. erase(it) --- rollback (noexcept)} (12.8,-6.8);
+\node[lbl,text=red!60!black,align=left] at (13.9,-7.65) {invariant restauré :\\keys(data\_) = keys(order\_)};
+\draw[bad] (9.6,-8.4) -- node[lbl,above]{rethrow} (3.2,-8.4);
+
+\draw[ret] (16,-9.7) -- node[lbl,above]{ok} (9.6,-9.7);
+\draw[ret] (9.6,-10.4) -- node[lbl,above]{true (insertion)} (3.2,-10.4);
+\draw[ret] (3.2,-11.1) -- node[lbl,above]{résultat} (0,-11.1);
+\end{tikzpicture}}
+\caption{Séquence de \code{put} d'une nouvelle clé dans \code{HybridStorage}, avec rollback}
+\label{fig:seq}
+\end{figure}
+
+% =============================================================================
+\chapter{Gestion mémoire, durée de vie et exceptions}\label{ch:memoire}
+% =============================================================================
+
+\section{RAII et propriété explicite}
+\begin{itemize}
+  \item \textbf{Aucun \code{new}/\code{delete}} dans la logique métier. Les nœuds sont gérés par les conteneurs, les stratégies par \code{std::unique\_ptr<IStorage>} (M02), et les chaînes de caractères par \code{std::string}.
+  \item \code{StorageEngine} est \textbf{non copiable} et \textbf{déplaçable} (transfert de propriété, \code{noexcept}). Son destructeur est \code{= default} : \code{unique\_ptr} libère tout (M08). Le test \code{PmrRelease.DestructionRendToutLaMemoire} vérifie que les octets vivants reviennent à 0.
+  \item \code{reset()} (F10) remplace la stratégie par une instance neuve. Un simple \code{clear()} sur un \code{unordered\_map} \emph{garde} son tableau de buckets ; le test \code{ClearDUnUnorderedMapGardeSonTableauDeBuckets} le démontre.
+  \item \code{shared\_ptr}/\code{weak\_ptr} sont étudiés dans un exemple distinct (\code{examples/shared\_weak\_demo.cpp}, M03) et dans le cas d'audit C4. Le moteur ne s'en sert pas : aucune ressource n'y a de propriété partagée.
+\end{itemize}
+
+\section{Invalidation des itérateurs, pointeurs et références}
+\begin{table}[H]
+\centering\small
+\caption{Effet des opérations sur les itérateurs et les pointeurs (M04)}
+\label{tab:invalid}
+\begin{tabularx}{\textwidth}{@{}l L L@{}}
+\toprule
+\textbf{Opération} & \textbf{\code{std::map}} & \textbf{\code{std::unordered\_map}} \\
+\midrule
+\code{insert}/\code{emplace} & rien n'est invalidé & sans rehash : rien ; avec rehash : \textbf{tous les itérateurs}, mais \textbf{pas} les pointeurs ni les références \\
+\code{erase(k)} & seulement l'élément effacé & seulement l'élément effacé \\
+\code{rehash}/\code{reserve} & --- & tous les itérateurs ; pointeurs et références conservés \\
+\code{clear} & tout & tout (le tableau de buckets reste alloué) \\
+destruction du moteur & tout & tout \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent Les deux situations imposées par le sujet sont reproduites, détectées et
+corrigées : C1 (itérateur utilisé après \code{erase}) et C2 (itérateur invalidé par un
+rehash), au chapitre~\ref{ch:audit}.
+
+\section{Garanties d'exception}
+\begin{itemize}
+  \item \textbf{Validation avant mutation :} la Facade appelle \code{Validator::check} avant tout accès au stockage. Une donnée invalide ne modifie donc rien (T08).
+  \item \textbf{Remplacement fort :} \code{assignStrong} copie dans un temporaire (étape qui peut lever, cible intacte), puis déplace (\code{noexcept}). Un \code{static\_assert} garantit que \code{Sensor} est \emph{nothrow-move-assignable}.
+  \item \textbf{Insertion hybride :} rollback (listing~\ref{lst:insertnew}).
+  \item \textbf{Migration (F11) :} la nouvelle stratégie est construite \emph{à côté} de l'ancienne, remplie, puis vérifiée (taille et \code{validate()}). Elle n'est publiée qu'ensuite, par un déplacement de \code{unique\_ptr} (\code{noexcept}). Si une exception survient, le \code{unique\_ptr} temporaire est détruit et l'ancien moteur reste intact.
+\end{itemize}
+
+\begin{lstlisting}[caption={Garantie forte du remplacement (\code{detail/Common.hpp})}]
+static_assert(std::is_nothrow_move_assignable_v<Sensor>);
+inline void assignStrong(Sensor& dst, const Sensor& src) {
+    Sensor tmp(src);        // (1) peut lever : dst intact
+    dst = std::move(tmp);   // (2) noexcept : ne peut plus echouer
+}
+\end{lstlisting}
+
+\noindent La hiérarchie d'exceptions a une \textbf{racine unique} :
+\code{StorageError} $\leftarrow$ \{\code{KeyNotFoundError}, \code{DuplicateKeyError},
+\code{InvalidSensorError}, \code{InvariantViolation}\}, dérivée de
+\code{std::runtime\_error}. L'héritage multiple a été écarté : deux sous-objets
+\code{std::exception} rendraient \code{catch (const std::exception\&)} ambigu.
+
+% =============================================================================
+\chapter{Allocateurs \texttt{std::pmr} et instrumentation}\label{ch:pmr}
+% =============================================================================
+
+Les trois stratégies utilisent des conteneurs \code{std::pmr}. La Factory leur
+transmet un \code{memory\_resource*} (\code{new\_delete\_resource} par défaut).
+\code{CountingResource} est une ressource intermédiaire qui :
+\begin{enumerate}
+  \item \textbf{compte} allocations, désallocations, octets cumulés, octets vivants et pic ;
+  \item \textbf{injecte des pannes} : \code{failAfter(n)} laisse passer $n$ allocations puis lève \code{std::bad\_alloc} une fois. C'est l'outil des tests de rollback (C6) et de migration interrompue.
+\end{enumerate}
+
+\begin{choix}[Choix : mesurer à trois niveaux distincts]
+\begin{itemize}
+  \item[(a)] \textbf{Conteneur} : \code{CountingResource} placée \emph{devant} le pool. On mesure ce que \emph{demande} la structure de données.
+  \item[(b)] \textbf{Amont du pool} : \code{CountingResource} placée \emph{derrière} un \code{unsynchronized\_pool\_resource}. On mesure ce que le pool demande réellement au système.
+  \item[(c)] \textbf{Processus} : variation de \code{PrivateUsage} (\code{GetProcessMemoryInfo}).
+\end{itemize}
+Le test \code{PmrLevels.DevantOuDerriereLePool} valide cette distinction.
+\end{choix}
+
+\noindent\textbf{Durée de vie (cas C5).} Une ressource doit survivre à tous les
+conteneurs qui l'utilisent. Dans le benchmark B08, la ressource est créée \emph{avant}
+le stockage et détruite \emph{après} lui. Dans une classe, le même résultat s'obtient
+en déclarant la ressource \emph{avant} le conteneur, puisque les membres sont détruits
+dans l'ordre inverse de leur déclaration.
+
+% =============================================================================
+\chapter{Tests et validation}\label{ch:tests}
+% =============================================================================
+
+\section{Stratégie de test}
+La suite GoogleTest 1.17 (téléchargée par \code{FetchContent}) compte \textbf{139 tests}
+répartis en 7 fichiers. Les tests du contrat, du Decorator, de la Facade, de l'injection
+de fautes et le test différentiel sont \textbf{paramétrés} : chacun s'exécute sur Tree,
+Hash et Hybrid.
+
+\begin{table}[H]
+\centering\small
+\caption{Correspondance entre les tests exigés et les tests réalisés}
+\label{tab:tests}
+\begin{tabularx}{\textwidth}{@{}l L L c@{}}
+\toprule
+\textbf{Code} & \textbf{Exigence} & \textbf{Tests GoogleTest} & \textbf{Résultat} \\
+\midrule
+T01 & Insertion et recherche & \code{T01\_InsertionEtRecherche} & \textcolor{ssteal}{\textbf{OK}} \\
+T02 & Identifiant déjà existant & \code{T02\_DoublonAddLeve...}, \code{T02\_DoublonPutRemplace...} & \textcolor{ssteal}{\textbf{OK}} \\
+T03 & Modification et suppression & \code{T03\_ModificationEtSuppression} & \textcolor{ssteal}{\textbf{OK}} \\
+T04 & Clé inexistante & \code{T04\_CleInexistante} & \textcolor{ssteal}{\textbf{OK}} \\
+T05 & Intervalle vide / inversé & \code{T05\_IntervalleVideInverseOuHorsBornes}, \code{...AuxLimitesDeInt}, \code{...BornesInclusivesEtTri} & \textcolor{ssteal}{\textbf{OK}} \\
+T06 & Filtrage et statistiques & \code{T06\_Filtrage...}, \code{T06\_Statistiques}, \code{...MoteurVideSansDivisionParZero} & \textcolor{ssteal}{\textbf{OK}} \\
+T07 & Changement de stratégie & \code{T07\_ChangementDeStrategieSansPerte}, \code{MigrationInterrompueGardeLAncienMoteur} & \textcolor{ssteal}{\textbf{OK}} \\
+T08 & Exceptions & \code{T08\_DonneesInvalidesRefusees...}, \code{T08\_PatchInvalideLaisse...}, \code{Validator.*} & \textcolor{ssteal}{\textbf{OK}} \\
+T09 & AddressSanitizer & suite complète sous ASan + UBSan + LSan & \textcolor{ssteal}{\textbf{139/139}} \\
+T10 & Vérification des benchmarks & checksum de chaque mesure comparé à la valeur attendue & \textcolor{ssteal}{\textbf{0 faux / 2\,960}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Tests avancés}
+\begin{itemize}
+  \item \textbf{Test différentiel} (\code{Differential.DixMilleOperationsAleatoires}) : 10\,000 opérations aléatoires (graine fixe) sont appliquées à la fois à la stratégie et à un \code{std::map} de référence. Les deux états sont comparés et \code{validate()} est appelée tout au long de la séquence.
+  \item \textbf{Injection de fautes} (\code{FaultInjection.*}) :
+  \begin{itemize}
+    \item \code{put} échoue tour à tour à \emph{chacune} des allocations possibles ; après chaque \code{bad\_alloc}, la taille est inchangée et \code{validate()} est vrai ;
+    \item \code{EchecSurLeSecondIndexDeclencheLeRollback} cible exactement l'allocation du nœud de \code{order\_} ;
+    \item des opérations aléatoires sont exécutées avec des pannes, et une migration est interrompue.
+  \end{itemize}
+  \item \textbf{Mémoire \code{pmr}} :
+  \begin{itemize}
+    \item Tree alloue exactement un nœud par élément, et Hybrid au moins deux ;
+    \item \code{reserve()} supprime les rehash ;
+    \item un \code{reset()} libère autant qu'un moteur neuf.
+  \end{itemize}
+\end{itemize}
+
+\section{Sanitizers}
+Les sanitizers ne sont pas disponibles avec MinGW sous Windows. Ils sont donc exécutés
+sous Linux, dans un conteneur Docker (noyau WSL2 6.18, GCC 15.3.0), avec
+\code{-fsanitize=address,undefined -fno-sanitize-recover=all}.
+
+\begin{constat}[Résultat T09 (\code{results/sanitizers/T09\_tests\_asan\_ubsan.log})]
+\code{100\% tests passed, 0 tests failed out of 139} --- durée totale 7,79\,s ---
+aucun diagnostic ASan, UBSan ni LSan.
+\end{constat}
+
+% =============================================================================
+\chapter{Audit mémoire : cas C1 à C8}\label{ch:audit}
+% =============================================================================
+
+Le sujet exige au moins quatre cas ; les \textbf{huit} sont traités. Chaque fichier
+\code{audit/cX\_*.cpp} contient une version \textbf{boguée}, compilée seulement avec
+\code{-DAUDIT\_BUG} et \code{SS\_AUDIT\_BUGS=ON}, et une version \textbf{corrigée},
+compilée par défaut. Le programme livré ne contient donc aucun comportement indéfini.
+Les diagnostics ci-dessous sont extraits tels quels de \code{results/sanitizers/}.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Audit mémoire : défaut reproduit, détection réelle, correction}
+\label{tab:audit}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{4.4cm} L@{}}
+\toprule
+\textbf{Cas} & \textbf{Défaut} & \textbf{Détection (version bug)} & \textbf{Correction (version fix : exit 0)} \\
+\midrule
+C1 & Itérateur utilisé après \code{erase} & ASan : \code{heap-use-after-free} (exit 1) & \code{it = m.erase(it)} ou \code{std::erase\_if} \\
+C2 & Itérateur de \code{unordered\_map} invalidé par rehash & libstdc++ \code{\_GLIBCXX\_DEBUG} : \emph{attempt to dereference a singular iterator} (exit 134) & garder un pointeur vers l'élément (stable) ou la clé ; ou \code{reserve()} en amont \\
+C3 & Pointeur observateur après \code{erase} & ASan : \code{heap-use-after-free} (exit 1) & ne pas garder d'observateur après une mutation ; la Facade renvoie \code{optional<Sensor>} \\
+C4 & Cycle de \code{shared\_ptr} & LSan : \emph{detected memory leaks} (exit 1) & \code{weak\_ptr} côté enfant \\
+C5 & Ressource \code{pmr} détruite avant le conteneur & ASan : \code{heap-use-after-free} (exit 1) & ordre de déclaration et de destruction (ressource d'abord) \\
+C6 & Exception entre les deux index & \code{data.size() = 2, order.size() = 1 -> INVARIANT VIOLE} (exit 1) & rollback (listing~\ref{lst:insertnew}) \\
+C7 & Destruction récursive d'une liste de $10^6$ nœuds \code{unique\_ptr} & ASan : \code{stack-overflow} (exit 1) & destructeur itératif (boucle avec \code{std::move(next)}) \\
+C8 & Data race : 2 threads font \code{put} sur le même arbre & TSan : \emph{WARNING: ThreadSanitizer: data race} (exit 66) & \code{SynchronizedStorage} : \code{std::shared\_mutex} (écriture exclusive, lectures partagées, \code{find} renvoie une copie) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{choix}[Pourquoi C2 n'est pas détecté par ASan]
+Un rehash libère l'\emph{ancien tableau de buckets}, mais l'itérateur pointe sur un
+nœud qui n'a pas bougé. L'accès ne touche donc pas de mémoire libérée, et ASan ne voit
+rien, alors que c'est bien un comportement indéfini selon la norme. Les itérateurs
+vérifiés de libstdc++ (\code{\_GLIBCXX\_DEBUG}) détectent l'itérateur \og singulier \fg.
+Ce cas illustre la différence entre la validité d'un \emph{itérateur} et celle d'un
+\emph{objet}, qui est l'une des questions de soutenance.
+\end{choix}
+
+% =============================================================================
+\chapter{Protocole expérimental}\label{ch:protocole}
+% =============================================================================
+
+\section{Machine et environnement}
+Toutes les informations ci-dessous sont \textbf{lues sur le système} par le programme
+de benchmark et enregistrées dans \code{run\_info.txt}.
+
+\begin{table}[H]
+\centering\small
+\caption{Environnement de mesure (campagne \Campagne)}
+\label{tab:machine}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l L@{}}
+\toprule
+Machine & MSI Stealth GS66 12UGS (BIOS E16V5IFB.10A) \\
+Processeur & Intel Core i7-12700H (Alder Lake) : 14 cœurs = \textbf{6 P-cores} (12 threads) + \textbf{8 E-cores} (8 threads), 20 processeurs logiques ; L2 1,25\,Mo par P-core, L3 24\,Mo partagé \\
+Mémoire & 16\,Go DDR5 (15,7\,Gio visibles, 2,9\,Gio disponibles au lancement) \\
+GPU & NVIDIA GeForce RTX 3070 Ti Laptop, 8\,Go --- \emph{non sollicité} (voir ci-dessous) \\
+Système & Windows 11 Professionnel 26H2, build 10.0.26300 \\
+Alimentation & secteur pendant toute la campagne (batterie à 92\,\%), plan \og Balanced \fg \\
+Compilateur & GCC 16.2.0 (MSYS2 UCRT64), \code{-std=c++20 -O2 -DNDEBUG}, Release, sans sanitizers \\
+Horloge & \code{std::chrono::steady\_clock} : pas minimal observé 100\ns, coût moyen de \code{now()} 28,0\ns \\
+Date & 13/12/2026, de 23:10:34 à 23:32:23 (21 min 49 s) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{choix}[Choix : épinglage sur un P-core et GPU non utilisé]
+L'i7-12700H est un processeur \textbf{hybride}. Un thread qui migre d'un P-core vers un
+E-core voit sa vitesse changer, ce qui est la principale source de variance sur cette
+machine. Le thread de mesure est donc \textbf{épinglé sur le processeur logique 0}
+(classe d'efficacité la plus performante, vérifiée par l'API Windows), en
+\code{HIGH\_PRIORITY\_CLASS} et \code{THREAD\_PRIORITY\_HIGHEST}.
+
+La \textbf{RTX 3070 Ti n'est volontairement pas utilisée}. Les opérations mesurées
+sont des accès unitaires dominés par la latence mémoire : on suit des pointeurs
+(\emph{pointer chasing}) dans des arbres et des listes de buckets. Un GPU, conçu pour
+du calcul massivement parallèle, n'apporterait rien et ajouterait le coût des
+transferts PCIe.
+\end{choix}
+
+\section{Protocole}
+\begin{itemize}
+  \item \textbf{Tailles :} $N \in \{10^3, 10^4, 10^5, 10^6\}$. Elles couvrent les tailles des deux sujets, palier $10^6$ compris.
+  \item \textbf{Répétitions :} 10 par configuration, précédées d'1 répétition d'échauffement non enregistrée. L'ordre des stratégies tourne à chaque répétition.
+  \item \textbf{Données :} générées \textbf{hors des zones chronométrées} avec une graine fixe (42). Les clés présentes sont paires ($2..2N$) et les clés absentes impaires : les recherches en échec sont donc réalistes, et non triviales.
+  \item \textbf{Intervalles :} 200 requêtes étroites ($k=10$) et 20 requêtes larges ($k=N/10$).
+  \item \textbf{Charge mixte B10 :} 20\,000 opérations, dont 80\,\% de \code{get}, 15\,\% de \code{put} et 5\,\% de \code{range} étroits.
+  \item \textbf{Statistiques :} médiane, Q1, Q3, IQR, min, max, moyenne, écart-type et coefficient de variation (CV). La \textbf{médiane}, robuste aux valeurs aberrantes, est la statistique retenue.
+  \item \textbf{Anti-optimisation et T10 :} chaque mesure accumule un checksum, comparé à la valeur attendue. Résultat : \textbf{2\,960 mesures, 0 checksum faux}.
+  \item \textbf{Traçabilité :} \code{raw.csv} (une ligne par mesure), \code{summary.csv}, \code{memory.csv}, \code{timings.csv}. Les graphiques sont regénérés par \code{scripts/plot.py}.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/12_campaign_timings.png}
+\caption{Durée réelle de chaque expérience. B10 à $N=10^6$ représente à lui seul
+653\,s sur 1\,309\,s, à cause des \code{range} de Hash en $O(n)$.}
+\label{fig:timings}
+\end{figure}
+
+% =============================================================================
+\chapter{Résultats et analyse}\label{ch:resultats}
+% =============================================================================
+
+Sauf mention contraire, les valeurs sont des \textbf{médianes en nanosecondes par
+opération} sur 10 répétitions, et les bandes colorées des graphiques représentent
+l'intervalle Q1--Q3. Une grille de lecture revient tout au long du chapitre : le
+volume de données (192 octets par nœud de \code{map}) vaut environ 192\,Ko à $N=10^3$
+(il tient dans le L2), 1,9\,Mo à $10^4$ et 19\,Mo à $10^5$ (dans le L3 de 24\,Mo, qui
+est partagé), et 192\,Mo à $10^6$ (en DRAM).
+
+% ---------------------------------------------------------------------------
+\section{B01 --- Insertion}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/01_insert.png}
+\caption{B01 --- Insertion selon l'ordre des clés}
+\label{fig:b01}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{B01 --- Insertion, médianes (ns/op)}
+\label{tab:b01}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Ordre} & \textbf{Stratégie} & $10^3$ & $10^4$ & $10^5$ & $10^6$ \\
+\midrule
+\multirow{3}{*}{aléatoire} & Tree & 175,7 & 223,9 & 567,8 & 1\,092,1 \\
+ & Hash & 118,2 & 110,5 & 312,0 & 474,2 \\
+ & Hybrid & 247,2 & 239,4 & 568,0 & 1\,113,9 \\
+\midrule
+\multirow{2}{*}{aléatoire + \code{reserve}} & Hash & 90,8 & 86,8 & 188,4 & 254,2 \\
+ & Hybrid & 185,9 & 220,0 & 403,3 & 926,0 \\
+\midrule
+\multirow{3}{*}{croissant} & Tree & 107,8 & 110,9 & 129,0 & 103,1 \\
+ & Hash & 90,0 & 90,2 & 109,6 & 103,1 \\
+ & Hybrid & 171,1 & 177,1 & 186,7 & 203,2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{constat}[Analyse B01]
+\begin{itemize}
+  \item \textbf{L'ordre des clés compte plus que la complexité} pour l'arbre. Avec des clés croissantes, Tree reste à environ 100\ns quel que soit $N$. Avec des clés aléatoires, il passe à 1\,092\ns à $10^6$ (\textbf{$\times$10,6}). Dans le premier cas, la descente suit toujours le chemin le plus à droite, qui reste en cache, et les nœuds consécutifs sont alloués côte à côte. Dans le second, chaque niveau de l'arbre provoque un défaut de cache.
+  \item \textbf{Hash} reste le plus rapide. \code{reserve()} supprime les rehash successifs et fait gagner \textbf{46\,\%} à $10^6$ (474,2 $\rightarrow$ 254,2\ns).
+  \item \textbf{Hybrid} paie les deux index. En ordre croissant, son coût (203\ns) est proche de la somme Tree + Hash. En ordre aléatoire, il est dominé par l'arbre (1\,114\ns, contre 1\,092\ns pour Tree).
+\end{itemize}
+\end{constat}
+
+% ---------------------------------------------------------------------------
+\section{B02 --- Recherche exacte}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/02_lookup.png}
+\caption{B02 --- Recherche exacte (succès et échec)}
+\label{fig:b02}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{B02 --- Recherche exacte, médianes (ns/op)}
+\label{tab:b02}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Cas} & \textbf{Stratégie} & $10^3$ & $10^4$ & $10^5$ & $10^6$ \\
+\midrule
+\multirow{3}{*}{succès} & Tree & 37,5 & 103,4 & 399,7 & 956,2 \\
+ & Hash & 2,5 & 6,5 & 23,9 & 42,8 \\
+ & Hybrid & 2,5 & 5,5 & 24,4 & 41,4 \\
+\midrule
+\multirow{3}{*}{échec} & Tree & 35,5 & 98,1 & 442,4 & 928,0 \\
+ & Hash & 5,0 & 7,8 & 22,5 & 49,0 \\
+ & Hybrid & 5,1 & 8,1 & 23,0 & 49,6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{constat}[Analyse B02]
+\begin{itemize}
+  \item À $10^6$, Hash est \textbf{22 fois} plus rapide que Tree (42,8 contre 956,2\ns). Hybrid a \emph{exactement} les performances de Hash (41,4\ns), puisqu'il lit dans \code{data\_} : c'est l'objectif de son premier index.
+  \item \textbf{Théorie et mesures s'écartent.} En $O(\log n)$, Tree devrait seulement doubler entre $10^3$ et $10^6$ ($\log_2$ passe de 10 à 20). Il est en réalité multiplié par \textbf{25,5}. Hash, en $O(1)$, est multiplié par 17. Ce n'est pas l'algorithme qui ralentit, c'est la \textbf{hiérarchie mémoire} : chaque niveau de l'arbre devient un défaut de cache quand les données quittent le L2, puis le L3.
+  \item Un échec coûte autant qu'un succès pour Tree, puisque la descente est complète dans les deux cas. Pour Hash, un échec parcourt tout le bucket.
+\end{itemize}
+\end{constat}
+
+% ---------------------------------------------------------------------------
+\section{B03 --- Suppression}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/03_erase.png}
+\caption{B03 --- Suppression en ordre aléatoire et en ordre séquentiel}
+\label{fig:b03}
+\end{figure}
+
+\begin{constat}[Analyse B03 ($N=10^6$)]
+\begin{itemize}
+  \item En ordre aléatoire : Tree 935,9\ns, Hash 141,3\ns, Hybrid 1\,031,5\ns. Hybrid paie l'\code{erase} des deux index, et l'arbre domine ce coût.
+  \item En ordre séquentiel, Tree tombe à \textbf{101,7\ns} ($\times$9,2 plus rapide) : on efface toujours le minimum, que l'on atteint par un chemin court qui reste en cache.
+  \item Hash est en revanche \emph{plus lent} en séquentiel (226,7\ns) qu'en aléatoire (141,3\ns). Une hypothèse plausible : les nœuds ont été insérés en ordre aléatoire, donc des clés consécutives correspondent à des nœuds dispersés en mémoire, et l'effacement de libstdc++ doit aussi mettre à jour le bucket du nœud voisin. Il faut noter que la dispersion de Hash en aléatoire est forte (CV jusqu'à 178\,\%, figure~\ref{fig:box}). Cet écart demanderait des mesures de compteurs matériels pour être confirmé.
+\end{itemize}
+\end{constat}
+
+% ---------------------------------------------------------------------------
+\section{B04 --- Parcours complet}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/04_traversal.png}
+\caption{B04 --- Parcours ordonné et non ordonné (ns par élément visité)}
+\label{fig:b04}
+\end{figure}
+
+\begin{constat}[Analyse B04 ($N=10^6$)]
+\begin{itemize}
+  \item \textbf{Parcours ordonné :} Tree 135,4, Hybrid 142,2 et Hash 237,2\ns par élément. Hash doit construire puis trier un vecteur de pointeurs, en $O(n\log n)$. Hybrid parcourt \code{order\_}, avec une indirection de plus, pour un coût proche de celui de Tree.
+  \item \textbf{Parcours non ordonné :} Hash et Hybrid font environ 59\ns par élément, contre 135\ns pour Tree. La liste chaînée unique de \code{unordered\_map} se suit plus facilement que l'itération d'un arbre (remontée vers les parents). C'est pourquoi la Facade utilise \code{forEach}, et non \code{forEachOrdered}, pour les filtres (F08) et les statistiques (F09).
+\end{itemize}
+\end{constat}
+
+% ---------------------------------------------------------------------------
+\section{B05 --- Recherche par intervalle}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/05_range.png}
+\caption{B05 --- Intervalles étroits ($k=10$) et larges ($k=N/10$), ns par requête}
+\label{fig:b05}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{B05 --- Recherche par intervalle, médianes par requête}
+\label{tab:b05}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Intervalle} & \textbf{Stratégie} & $10^3$ & $10^4$ & $10^5$ & $10^6$ \\
+\midrule
+\multirow{3}{*}{étroit ($k=10$)} & Tree & 0,35\us & 1,47\us & 2,32\us & \textbf{4,11\us} \\
+ & Hash & 5,17\us & 56,0\us & 1,74\ms & \textbf{62,3\ms} \\
+ & Hybrid & 0,34\us & 1,10\us & 2,07\us & \textbf{4,28\us} \\
+\midrule
+\multirow{3}{*}{large ($k=N/10$)} & Tree & 1,06\us & 23,7\us & 0,86\ms & 13,7\ms \\
+ & Hash & 6,77\us & 96,1\us & 2,87\ms & 67,6\ms \\
+ & Hybrid & 0,98\us & 15,3\us & 0,54\ms & 12,9\ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{constat}[Analyse B05 : l'écart le plus spectaculaire]
+Pour un intervalle étroit à $10^6$, Hash met \textbf{62,3\ms} contre \textbf{4,1\us} pour
+Tree, soit environ \textbf{15\,000 fois} plus. Hash examine le million de clés pour en
+retenir 10, alors que Tree descend en $O(\log n)$ puis lit 10 nœuds voisins. Entre
+$10^3$ et $10^6$, Hash est multiplié par 12\,000 au lieu de 1\,000 : son coût est même
+\emph{super-linéaire}, parce que le balayage sort des caches. Hybrid hérite exactement
+du comportement de Tree, grâce à son second index.
+\end{constat}
+
+% ---------------------------------------------------------------------------
+\section{Complexité théorique et complexité mesurée}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/10_theory_vs_measured.png}
+\caption{Courbes théoriques (normalisées sur le premier point) et mesures}
+\label{fig:theory}
+\end{figure}
+La figure~\ref{fig:theory} résume l'écart. La \emph{forme} prévue par la théorie est
+respectée : la croissance de Hash sur un intervalle est linéaire, celle de Tree est
+logarithmique. En revanche, \textbf{la pente mesurée est toujours plus forte} que la
+pente théorique. Le modèle RAM suppose un accès mémoire à coût constant, alors que sur
+cette machine ce coût varie d'environ 1\ns (L1) à environ 100\ns (DRAM). La complexité
+asymptotique dit \emph{comment} une structure passe à l'échelle ; la localité mémoire
+dit \emph{combien} chaque accès coûte.
+
+% ---------------------------------------------------------------------------
+\section{B06 --- Coût du Decorator}\label{sec:b06}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/09_overheads_decorator_dispatch.png}
+\caption{B06 (Decorator) et B07 (appel virtuel contre appel direct)}
+\label{fig:b06}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{B06 --- Surcoût de \code{InstrumentedStorage} (médianes, ns/op)}
+\label{tab:b06}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Opération} & \textbf{Stratégie} & \textbf{sans, $10^3$} & \textbf{avec, $10^3$} & \textbf{sans, $10^6$} & \textbf{avec, $10^6$} \\
+\midrule
+\code{get} & Tree & 46,9 & 95,0 & 914,0 & 1\,001,2 (+9,5\,\%) \\
+\code{get} & Hash & 3,1 & 58,6 & 41,3 & 401,7 \\
+\code{get} & Hybrid & 3,4 & 58,5 & 42,0 & 404,8 \\
+\code{put} & Tree & 153,4 & 198,9 & 1\,008,6 & 1\,119,5 (+11,0\,\%) \\
+\code{put} & Hash & 105,5 & 148,7 & 438,3 & 501,7 (+14,5\,\%) \\
+\code{put} & Hybrid & 198,4 & 243,6 & 1\,053,6 & 1\,314,9 (+24,8\,\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{constat}[Analyse B06]
+\begin{itemize}
+  \item À $10^3$, le surcoût est d'environ \textbf{+45 à +55\ns} par opération. C'est le coût attendu de deux appels à \code{now()} (2 $\times$ 28\ns) et des compteurs.
+  \item À $10^6$, le surcoût sur \code{get} haché atteint \textbf{+360\ns}, alors que sur l'arbre il ne dépasse pas +87\ns. Une explication cohérente avec ces mesures : sans instrumentation, les recherches haché successives sont \emph{indépendantes}, et le processeur hors-ordre peut lancer plusieurs défauts de cache DRAM en parallèle (\emph{memory-level parallelism}). La lecture de l'horloge à chaque opération rompt ce recouvrement, et chaque défaut de cache est alors payé en entier. Tree n'en profitait pas de toute façon, car sa descente est une chaîne de dépendances. Cette interprétation demanderait une confirmation par compteurs matériels (VTune) ; elle montre en tout cas qu'\textbf{une instrumentation par opération peut fausser la mesure de ce qu'elle observe}.
+  \item Conclusion pratique : le Decorator convient au diagnostic et à la console (métriques). Il ne faut pas l'activer sur un chemin critique en production. La Factory le rend optionnel (\code{opt.instrumented}).
+\end{itemize}
+\end{constat}
+
+% ---------------------------------------------------------------------------
+\section{B07 --- Appel virtuel contre appel direct}
+\begin{constat}[Analyse B07]
+Le coût du \emph{Strategy} (appel virtuel via \code{IStorage\&}, comparé à un appel
+qualifié dévirtualisé sur une classe \code{final}) est \textbf{faible} :
+\begin{itemize}
+  \item à $10^6$ : Tree 937,8 contre 915,0\ns (+2,5\,\%), Hash 40,5 contre 38,5\ns (+5,2\,\%), Hybrid 40,4 contre 38,2\ns (+5,8\,\%) ;
+  \item à $10^3$, en valeur absolue, il vaut au plus 4\ns.
+\end{itemize}
+Les fonctions de mesure sont \code{noinline}, pour que GCC ne dévirtualise pas
+l'appel virtuel. La flexibilité du patron Strategy est donc presque gratuite par
+rapport au coût des structures elles-mêmes.
+\end{constat}
+
+% ---------------------------------------------------------------------------
+\section{B08 --- Allocateurs \texttt{std::pmr}}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/08_allocators.png}
+\caption{B08 --- \code{new\_delete} contre \code{unsynchronized\_pool\_resource} contre \code{monotonic\_buffer\_resource}}
+\label{fig:b08}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{B08 --- Insertion aléatoire et destruction selon la ressource (médianes, ns/élément)}
+\label{tab:b08}
+\begin{tabular}{@{}l l rrr rrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{Insertion}} & \multicolumn{3}{c}{\textbf{Destruction}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+$N$ & \textbf{Stratégie} & new\_delete & pool & monotonic & new\_delete & pool & monotonic \\
+\midrule
+\multirow{3}{*}{$10^3$} & Tree & 149,2 & 162,2 & 146,8 & 35,6 & 54,9 & 24,2 \\
+ & Hash & 101,4 & 154,4 & 89,1 & 29,2 & 62,5 & 19,8 \\
+ & Hybrid & 208,1 & 190,2 & 186,2 & 58,1 & 79,3 & 38,5 \\
+\midrule
+\multirow{3}{*}{$10^6$} & Tree & 1\,063,1 & \textbf{908,5} & 961,3 & 152,5 & 156,3 & \textbf{54,8} \\
+ & Hash & 448,8 & 309,0 & \textbf{299,2} & 77,9 & 61,3 & \textbf{59,4} \\
+ & Hybrid & 1\,089,4 & \textbf{858,0} & 1\,054,6 & 194,3 & 195,1 & \textbf{106,6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{constat}[Analyse B08 : quand PMR aide ou nuit]
+\begin{itemize}
+  \item \textbf{À grande échelle, le pool aide.} À $10^6$, l'insertion est plus rapide de \textbf{14,5\,\%} (Tree), \textbf{31,1\,\%} (Hash) et \textbf{21,2\,\%} (Hybrid). Les nœuds, de taille fixe, sont découpés dans de grands blocs : il y a moins d'appels au système et une meilleure localité.
+  \item \textbf{À petite échelle, le pool nuit.} À $10^3$, Hash avec pool coûte 154,4\ns contre 101,4\ns (+52\,\%), et la destruction est elle aussi plus lente : le coût fixe d'initialisation du pool n'est pas amorti.
+  \item \textbf{\code{monotonic\_buffer\_resource}} détruit presque gratuitement : 54,8 contre 152,5\ns pour Tree à $10^6$, soit $-64\,\%$, car toute la mémoire est rendue d'un bloc. En revanche, elle \emph{ne réutilise jamais} la mémoire libérée. Elle ne convient donc pas à un moteur qui alterne insertions et suppressions sur une longue durée.
+  \item \code{unsynchronized\_pool\_resource} n'est pas thread-safe. Un moteur concurrent (§\ref{ch:limites}) devrait utiliser \code{synchronized\_pool\_resource}, ou un pool par thread.
+\end{itemize}
+\end{constat}
+
+% ---------------------------------------------------------------------------
+\section{B09 --- Empreinte mémoire}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/07_memory_bytes_per_element.png}
+\caption{B09 --- Octets par élément aux trois niveaux de mesure}
+\label{fig:b09}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{B09 --- Mémoire à $N=10^6$ (niveaux a et b mesurés par \code{CountingResource})}
+\label{tab:b09}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Stratégie} & \textbf{Allocations (a)} & \textbf{Octets/élément (a)} & \textbf{Octets/élément (b, amont du pool)} & \textbf{Surcoût (b)/(a)} \\
+\midrule
+Tree   & 1\,000\,000 & 192,00 & 194,77 & +1,4\,\% \\
+Hash   & 1\,000\,017 & 179,58 & 206,42 & +14,9\,\% \\
+Hybrid & 2\,000\,017 & \textbf{227,58} & 254,72 & +11,9\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{constat}[Analyse B09 : le coût du second index]
+\begin{itemize}
+  \item La décomposition se vérifie à l'octet près.
+  \begin{itemize}
+    \item Un nœud de \code{map<int,Sensor>} pèse 32 octets d'en-tête d'arbre (3 pointeurs + couleur) plus 4 octets de clé, 4 de remplissage et 152 de \code{Sensor}, soit \textbf{192} octets.
+    \item Un nœud de \code{unordered\_map} pèse 168 octets (pointeur suivant + paire), auxquels s'ajoutent environ 11,6 octets de buckets par élément, soit \textbf{179,6} octets.
+  \end{itemize}
+  \item \textbf{L'index ordonné de Hybrid coûte exactement 48 octets par élément} : $227{,}58 - 179{,}58 = 48$, soit un nœud de \code{map<int,Sensor*>} (32 + 4 + 4 + 8). C'est \textbf{+26,7\,\%} par rapport à Hash et \textbf{+18,5\,\%} par rapport à Tree, avec deux allocations par élément au lieu d'une. Aucun \code{Sensor} n'est dupliqué : un \code{Sensor} dupliqué aurait coûté au moins 152 octets de plus.
+  \item Le pool réserve des blocs par paliers : son surcoût relatif est élevé à petite taille ($\times$1,9 à $10^3$) et négligeable à grande taille (+1,4\,\% pour Tree à $10^6$).
+  \item \textbf{Limite du niveau (c).} La variation de \code{PrivateUsage} vaut parfois 0 : le tas réutilise des pages déjà engagées par les expériences précédentes. Ce niveau mesure l'empreinte \emph{du processus}, pas celle de la structure. Il n'est pas fiable pour comparer les stratégies, ce qui justifie a posteriori l'instrumentation par \code{CountingResource}.
+\end{itemize}
+\end{constat}
+
+% ---------------------------------------------------------------------------
+\section{B10 --- Charge mixte réaliste}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/11_mixed_workload.png}
+\caption{B10 --- 80\,\% \code{get}, 15\,\% \code{put}, 5\,\% \code{range} étroits}
+\label{fig:b10}
+\end{figure}
+
+\begin{constat}[Analyse B10 : le résultat qui justifie le moteur hybride]
+À $N=10^6$ : \textbf{Hybrid 314,6\ns/op}, Tree 1\,374,9\ns/op ($\times$4,4) et Hash
+2\,965\,717\ns/op, soit environ \textbf{3,0\ms} ($\times$9\,400). Le résultat de Hash
+se retrouve par le calcul à partir de B05 : 5\,\% $\times$ 62,3\ms{} $\approx$ 3,1\ms. Les
+5\,\% de requêtes par intervalle suffisent à dégrader toute la charge. Tree, lui, paie
+$O(\log n)$ et des défauts de cache sur 80\,\% de \code{get}. \textbf{Seul Hybrid est bon
+sur les deux tableaux}, ce qui valide le choix de l'architecture à deux index pour la
+supervision de capteurs.
+\end{constat}
+
+% ---------------------------------------------------------------------------
+\section{Dispersion et fiabilité des mesures}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/06_dispersion_boxplots.png}
+\caption{Dispersion des 10 répétitions à $N=10^6$ (boîtes à moustaches)}
+\label{fig:box}
+\end{figure}
+La plupart des configurations ont un CV inférieur à 25\,\%. Quelques-unes sont très
+dispersées : Hash en suppression aléatoire (CV maximal 178\,\%) et Hash avec
+\code{reserve} (101,6\,\%). Ces valeurs viennent de répétitions isolées : interruptions
+du système, ou rehash et libérations dont le coût varie. C'est pourquoi on rapporte la
+\textbf{médiane} et l'IQR, et non la moyenne : aucune conclusion de ce chapitre ne
+repose sur un écart inférieur à la dispersion observée.
+
+% =============================================================================
+\chapter{Synthèse et recommandations}
+% =============================================================================
+
+\begin{table}[H]
+\centering\small
+\caption{Quelle stratégie pour quel profil de charge ? (d'après les mesures à $N=10^6$)}
+\label{tab:reco}
+\begin{tabularx}{\textwidth}{@{}l c L@{}}
+\toprule
+\textbf{Profil} & \textbf{Recommandation} & \textbf{Justification mesurée} \\
+\midrule
+Recherches exactes seules & \textcolor{cHash}{\textbf{Hash}} & \code{get} 42,8\ns contre 956,2\ns ; empreinte minimale (179,6\,o/élément) \\
+Intervalles et parcours ordonnés & \textcolor{cTree}{\textbf{Tree}} & \code{range} étroit 4,1\us contre 62,3\ms ; parcours ordonné 135\ns/élément \\
+Données arrivant triées & \textcolor{cTree}{\textbf{Tree}} & insertion croissante à environ 100\ns, sans rehash \\
+Supervision (mixte) & \textcolor{cHyb}{\textbf{Hybrid}} & 314,6\ns/op contre 1\,374,9 (Tree) et 3\ms (Hash), pour +48\,o/élément \\
+Mémoire très contrainte & \textcolor{cHash}{\textbf{Hash}} + \code{reserve} & 1 allocation par élément ; \code{reserve} : $-46\,\%$ sur l'insertion \\
+Gros volume, beaucoup d'insertions & + \code{pool\_resource} & $-14$ à $-31\,\%$ sur l'insertion à $10^6$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent Trois enseignements se dégagent :
+\begin{enumerate}
+  \item \textbf{La complexité ne suffit pas.} À $N=10^6$, ce sont les défauts de cache qui fixent les constantes : l'arbre perd un facteur 25 là où la théorie prévoit un facteur 2.
+  \item \textbf{Les abstractions bien choisies sont presque gratuites.} L'appel virtuel coûte $\leq$ 6\,\%. L'instrumentation, en revanche, ne l'est pas : elle peut même changer le comportement mesuré (B06).
+  \item \textbf{Payer en mémoire pour gagner en temps est ici rentable.} 48 octets par élément ($+$27\,\%) rendent le moteur 4,4 fois plus rapide que la meilleure stratégie à index unique sur la charge réelle.
+\end{enumerate}
+
+% =============================================================================
+\chapter{Limites et perspectives}\label{ch:limites}
+% =============================================================================
+
+\section{Limites}
+\begin{itemize}
+  \item \textbf{Plan d'alimentation.} Le plan \og Balanced \fg{} est resté actif pendant la campagne, et seulement 2,9\,Gio de RAM étaient disponibles au lancement. Une campagne en plan \og Performances optimales \fg, avec moins de processus en arrière-plan, réduirait probablement la dispersion.
+  \item \textbf{Un seul compilateur et une seule machine} pour les performances (GCC 16.2, Windows). Un portage vers MSVC ou Clang, ou sous Linux natif, permettrait de séparer ce qui vient de la bibliothèque standard (libstdc++) de ce qui vient du matériel.
+  \item \textbf{Les interprétations micro-architecturales} (B03 Hash séquentiel, B06 à $10^6$) sont des hypothèses. Il faudrait les confirmer avec des compteurs matériels (Intel VTune, \code{perf}).
+  \item \textbf{La concurrence} n'est traitée que dans l'audit C8 (\code{SynchronizedStorage}), pas dans le moteur principal.
+\end{itemize}
+
+\section{Perspectives}
+\begin{itemize}
+  \item \textbf{Concurrence :}
+  \begin{itemize}
+    \item \code{std::shared\_mutex} dans la Facade ;
+    \item ne jamais renvoyer de pointeur observateur entre threads (\code{find} renvoie déjà une copie) ;
+    \item puis un \emph{sharding} par plage de clés, pour réduire la contention.
+  \end{itemize}
+  \item \textbf{Structures plus compactes :} \code{std::flat\_map} (\cpp23) pour l'index ordonné (un tableau contigu, donc une meilleure localité pour \code{range}), ou une table de hachage à adressage ouvert (\emph{Swiss table}).
+  \item \textbf{Comparaison \code{std::variant} contre templates contre virtuel} pour le dispatch (extension proposée par le sujet).
+  \item \textbf{Observer} (notification des changements de mesure) et \textbf{Command} (journal et rejeu déterministe).
+\end{itemize}
+
+% =============================================================================
+\chapter{Conclusion}
+% =============================================================================
+
+Le moteur livré respecte l'intégralité du cahier des charges avancé :
+\begin{itemize}
+  \item trois stratégies avec un même contrat, interchangeables à chaud et sans perte de données ;
+  \item quatre patrons justifiés et mesurés ;
+  \item une gestion mémoire entièrement RAII, avec une propriété explicite ;
+  \item une garantie forte d'exception, prouvée par injection de fautes ;
+  \item une instrumentation \code{pmr} à trois niveaux ;
+  \item 139 tests réussis sous sanitizers et huit cas d'audit reproduits et corrigés.
+\end{itemize}
+
+La campagne de 2\,960 mesures réelles confirme les prédictions qualitatives de la
+théorie. Elle montre aussi que l'écart quantitatif vient surtout de la hiérarchie
+mémoire de la machine. Elle valide enfin le choix central du projet : sur une charge de
+supervision réaliste, l'architecture hybride à deux index est \textbf{4,4 fois plus
+rapide} que la meilleure alternative, pour un coût mémoire maîtrisé et mesuré de 48
+octets par capteur.
+
+\vspace{1em}
+\noindent Le code, les résultats bruts et les scripts de reproduction sont disponibles
+sur \url{\Depot}.
+
+% =============================================================================
+\appendix
+\chapter{Reproduction des résultats}
+% =============================================================================
+
+\begin{lstlisting}[language=bash,caption={Compilation, tests, sanitizers et benchmarks (PowerShell)}]
+git clone https://github.com/Youssef-YBM/Atelier-Stockage.git
+cd Atelier-Stockage
+$env:PATH = "C:\msys64\ucrt64\bin;$env:PATH"
+
+# Tests (Debug : validate() apres chaque mutation)
+cmake --preset debug   ; cmake --build --preset debug   ; ctest --preset debug
+# Release
+cmake --preset release ; cmake --build --preset release ; ctest --preset release
+
+# Sanitizers ASan/UBSan/LSan/TSan + audit C1-C8 (Docker)
+powershell -ExecutionPolicy Bypass -File scripts\run_sanitizers.ps1
+
+# Campagne complete (N = 1k..1M, 10 repetitions) + graphiques
+powershell -ExecutionPolicy Bypass -File scripts\run_benchmarks.ps1
+\end{lstlisting}
+
+\begin{table}[H]
+\centering\small
+\caption{Organisation du dépôt}
+\label{tab:depot}
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+\toprule
+\code{include/storage/}, \code{src/} & bibliothèque \code{storage\_core} (modèle, stratégies, Factory, Facade, Decorator, \code{CountingResource}) \\
+\code{app/} & console de démonstration (F01--F11 + métriques) \\
+\code{tests/} & 139 tests GoogleTest \\
+\code{audit/} & cas C1--C8 (bug avec \code{-DAUDIT\_BUG}, correction sinon) \\
+\code{examples/} & M03 : \code{shared\_ptr} / \code{weak\_ptr} \\
+\code{bench/} & programme \code{storage\_bench} (B01--B10) \\
+\code{scripts/}, \code{docker/} & campagne, sanitizers, graphiques (\code{plot.py}) \\
+\code{docs/} & UML PlantUML (classes, séquence) \\
+\code{results/} & résultats bruts : sanitizers et \Campagne \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =============================================================================
+\chapter{Réponses aux questions de soutenance}
+% =============================================================================
+
+\begin{description}[style=nextline,leftmargin=0pt,font=\bfseries\color{ssblue}]
+\item[Pourquoi deux index plutôt qu'un seul ? Quel surcoût mémoire ?]
+Pour avoir à la fois un \code{get} en $O(1)$ (41,4\ns) et un \code{range} en
+$O(\log n + k)$ (4,3\us). Aucun index seul n'offre les deux : Hash met 62\ms sur un
+\code{range}, Tree met 956\ns sur un \code{get}. Le surcoût mesuré est de 48 octets
+par élément (+26,7\,\% par rapport à Hash), avec 2 allocations au lieu d'une.
+
+\item[Quelles différences entre \code{unique\_ptr}, \code{shared\_ptr} et pointeur observateur ?]
+\code{unique\_ptr} donne une propriété exclusive, sans surcoût, et se déplace sans se
+copier (la Facade possède la stratégie). \code{shared\_ptr} donne une propriété
+partagée avec un compteur atomique, et des cycles possibles (C4). Un pointeur
+observateur (\code{Sensor*} de \code{order\_}, résultat de \code{get}) n'a aucune
+propriété : il ne doit pas survivre à l'objet (C3).
+
+\item[Pourquoi rehash invalide-t-il des itérateurs sans invalider les objets ?]
+Le rehash réalloue le \emph{tableau de buckets}, sur lequel s'appuie la navigation des
+itérateurs. Les \emph{nœuds}, qui contiennent les objets, ne sont pas déplacés. C'est
+cette garantie de la norme qui rend \code{HybridStorage} correct (cas C2).
+
+\item[Comment assurer la garantie forte lors d'une insertion hybride ?]
+On insère d'abord dans l'index propriétaire, puis dans l'index ordonné. Si la seconde
+étape lève, on annule la première avec \code{erase(iterator)}, qui ne lève jamais, puis
+on relance l'exception. C'est prouvé par l'injection de pannes à chaque allocation
+(\code{FaultInjection}).
+
+\item[Quand un allocateur PMR améliore-t-il ou dégrade-t-il les performances ?]
+Il les améliore quand il y a beaucoup de petites allocations de taille fixe et un gros
+volume : $-31\,\%$ pour Hash à $10^6$. Il les dégrade quand le volume est petit et ne
+suffit pas à amortir le coût fixe (+52\,\% pour Hash à $10^3$), et en multi-thread
+avec une ressource \code{unsynchronized}. Une ressource \code{monotonic} ne rend jamais
+la mémoire avant sa destruction.
+
+\item[Comment distinguer coût algorithmique, localité cache et coût des patterns ?]
+On fait varier un facteur à la fois :
+\begin{itemize}
+  \item $N$, pour la complexité ;
+  \item l'ordre des clés, croissant ou aléatoire à $N$ égal, pour la localité ($\times$10,6 pour Tree en B01) ;
+  \item l'appel virtuel ou direct (B07), et la présence ou l'absence du Decorator (B06), pour les patterns.
+\end{itemize}
+
+\item[Quelles modifications pour rendre le moteur sûr en concurrence ?]
+Un \code{std::shared\_mutex} dans la Facade, avec un verrou exclusif pour les écritures
+et un verrou partagé pour les lectures. Il faut renvoyer des copies, jamais de pointeur
+observateur, et passer à une ressource \code{synchronized\_pool}. On peut ensuite
+partitionner les clés (\emph{sharding}) pour réduire la contention. Le prototype
+\code{SynchronizedStorage} (C8) passe ThreadSanitizer sans diagnostic.
+\end{description}
+
+\end{document}
