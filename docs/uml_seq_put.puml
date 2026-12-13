@@ -1,0 +1,49 @@
+@startuml uml_seq_put
+' =============================================================================
+'  Séquence : insertion d'une NOUVELLE clé dans HybridStorage
+'  avec le chemin d'exception et le rollback (garantie forte).
+' =============================================================================
+autonumber
+actor Client
+participant "StorageEngine\n<<Facade>>" as E
+participant Validator as V
+participant "HybridStorage" as H
+participant "data_\nunordered_map<int,Sensor>" as D
+participant "order_\nmap<int,Sensor*>" as O
+
+Client -> E : put(s)
+E -> V : check(s)
+alt données invalides
+  V --> E : throw InvalidSensorError
+  E --> Client : exception propagée\n(aucun index modifié)
+end
+V --> E : ok
+E -> H : put(s)
+
+H -> D : try_emplace(s.id, s)
+alt bad_alloc pendant l'étape 1
+  D --> H : throw
+  H --> E : propagée (rien n'a changé)
+  E --> Client : exception
+end
+D --> H : (it, inserted)
+
+alt clé déjà présente (inserted == false)
+  H -> H : tmp = s (copie, peut lever)
+  H -> D : it->second = std::move(tmp)
+  note right : order_ pointe déjà sur\nit->second : rien à faire
+  H --> E : false (remplacement)
+else nouvelle clé
+  H -> O : emplace(s.id, &it->second)
+  alt bad_alloc pendant l'étape 2
+    O --> H : throw
+    H -> D : erase(it) — rollback (ne lève pas)
+    note right of H : invariant restauré :\nkeys(data_) == keys(order_)
+    H --> E : rethrow
+    E --> Client : exception\n(état identique à avant l'appel)
+  end
+  O --> H : ok
+  H --> E : true (insertion)
+end
+E --> Client : résultat
+@enduml

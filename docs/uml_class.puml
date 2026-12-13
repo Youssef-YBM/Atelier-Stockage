@@ -1,0 +1,138 @@
+@startuml uml_class
+' =============================================================================
+'  Diagramme de classes — Moteur de stockage capteurs (C++20)
+'  Rendu : https://www.plantuml.com/plantuml  ou extension VS Code "PlantUML"
+'  Les classes marquées «phase N» sont implémentées aux phases suivantes.
+' =============================================================================
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
+
+package "Application" {
+  class ConsoleApp <<phase 2>> {
+    +run() : int
+  }
+}
+
+package "Facade" {
+  class StorageEngine <<Facade>> <<phase 2>> {
+    -storage_ : unique_ptr<IStorage>
+    -resource_ : memory_resource*
+    +add(s : Sensor)
+    +put(s : Sensor) : bool
+    +find(id : int) : optional<Sensor>
+    +update(id : int, p : SensorPatch)
+    +remove(id : int) : bool
+    +range(lo : int, hi : int) : vector<Sensor>
+    +filter(type?, active?, location?) : vector<Sensor>
+    +stats() : Stats
+    +reset()
+    +switchStrategy(k : StorageKind)
+  }
+}
+
+package "Strategy" {
+  interface IStorage <<Strategy>> {
+    +put(s : Sensor) : bool
+    +add(s : Sensor)
+    +update(s : Sensor)
+    +erase(id : int) : bool
+    +get(id : int) : const Sensor*
+    +range(lo : int, hi : int) : vector<int>
+    +forEachOrdered(v : SensorVisitor)
+    +forEach(v : SensorVisitor)
+    +size() : size_t
+    +clear()
+    +validate() : bool
+    +name() : string_view
+  }
+
+  class TreeStorage <<phase 2>> {
+    -data_ : pmr::map<int, Sensor>
+  }
+  class HashStorage <<phase 2>> {
+    -data_ : pmr::unordered_map<int, Sensor>
+  }
+  class HybridStorage <<phase 2>> {
+    -data_  : pmr::unordered_map<int, Sensor>
+    -order_ : pmr::map<int, Sensor*>
+    .. invariants ..
+    keys(data_) == keys(order_)
+    order_[k] == &data_[k]
+  }
+  class InstrumentedStorage <<Decorator>> <<phase 3>> {
+    -inner_ : unique_ptr<IStorage>
+    -counters_ : Metrics
+    +metrics() : const Metrics&
+  }
+}
+
+package "Création" {
+  class StorageFactory <<Factory>> <<phase 2>> {
+    +{static} create(k : StorageKind, opt : Options) : unique_ptr<IStorage>
+  }
+}
+
+package "Mémoire" {
+  abstract class "std::pmr::memory_resource" as MR
+  class CountingResource <<phase 3>> {
+    -upstream_ : memory_resource*
+    -allocs_, deallocs_ : size_t
+    -bytesTotal_, bytesLive_, peakLive_ : size_t
+    -failAfter_ : optional<size_t>
+  }
+}
+
+package "Modèle" {
+  class Sensor <<struct>> {
+    +id : int
+    +name, location, type : string
+    +speed, flow, occupancy, value : double
+    +timestamp : int64_t
+    +active : bool
+  }
+  class SensorPatch <<struct>> {
+    +champs optionnels
+  }
+  class Validator {
+    +{static} check(s : Sensor)
+    +{static} problems(s : Sensor) : vector<string>
+  }
+  class StorageError
+  class KeyNotFoundError
+  class DuplicateKeyError
+  class InvalidSensorError
+  class InvariantViolation
+}
+
+ConsoleApp --> StorageEngine : utilise
+StorageEngine *-- "1" IStorage : possède\n(unique_ptr)
+StorageEngine ..> StorageFactory : crée via
+StorageEngine ..> Validator : valide avant écriture
+StorageFactory ..> IStorage : «create»
+
+IStorage <|.. TreeStorage
+IStorage <|.. HashStorage
+IStorage <|.. HybridStorage
+IStorage <|.. InstrumentedStorage
+InstrumentedStorage *-- "1" IStorage : enveloppe\n(unique_ptr)
+
+TreeStorage *-- "*" Sensor
+HashStorage *-- "*" Sensor
+HybridStorage *-- "*" Sensor : data_ (propriétaire)
+HybridStorage o.. "*" Sensor : order_ (observateur\nnon propriétaire)
+
+MR <|-- CountingResource
+CountingResource o--> MR : upstream
+TreeStorage ..> MR : alloue via
+HashStorage ..> MR : alloue via
+HybridStorage ..> MR : alloue via
+
+StorageError <|-- KeyNotFoundError
+StorageError <|-- DuplicateKeyError
+StorageError <|-- InvalidSensorError
+StorageError <|-- InvariantViolation
+Validator ..> InvalidSensorError : lève
+Validator ..> Sensor
+SensorPatch ..> Sensor : applyPatch()
+@enduml

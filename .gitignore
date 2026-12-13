@@ -1,0 +1,8 @@
+build/
+out/
+.vs/
+.vscode/
+*.exe
+*.o
+results/raw_*.csv.tmp
+__pycache__/
