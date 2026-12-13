@@ -7,6 +7,13 @@
 //         reste valide), ou std::erase_if (C++20), qui fait cela pour nous.
 //  Outil: AddressSanitizer → "heap-use-after-free".
 //  Règle (std::map) : erase n'invalide QUE les itérateurs vers l'élément effacé.
+//
+//  Limite d'ASan, observée en pratique : le `++it` seul n'est PAS signalé.
+//  Pour std::map, ++it appelle _Rb_tree_increment, qui est compilée dans
+//  libstdc++.so, SANS instrumentation ASan. Sa lecture du nœud libéré passe
+//  donc inaperçue, et le programme « semble marcher ». ASan ne voit que les
+//  accès faits dans du code compilé avec -fsanitize=address. Le bug ci-dessous
+//  lit donc aussi it->first après erase (cas typique : un log), dans notre code.
 // =============================================================================
 #include <iostream>
 #include <map>
@@ -28,7 +35,10 @@ int main() {
     std::cout << "[C1 BUG] erase(it) puis ++it sur un iterateur invalide\n";
     auto m = makeMap();
     for (auto it = m.begin(); it != m.end(); ++it) {   // ++it après erase : UB
-        if (isEven(it->first)) m.erase(it);            // `it` devient invalide ici
+        if (isEven(it->first)) {
+            m.erase(it);                                // `it` devient invalide ici
+            std::cout << "supprime " << it->first << '\n';   // lecture du nœud libéré
+        }
     }
     std::cout << "taille = " << m.size() << " (resultat non fiable)\n";
     return 0;
@@ -40,8 +50,13 @@ int main() {
     // Correction 1 : erase renvoie l'itérateur suivant, toujours valide.
     auto m1 = makeMap();
     for (auto it = m1.begin(); it != m1.end(); /* pas de ++ ici */) {
-        if (isEven(it->first)) it = m1.erase(it);
-        else                   ++it;
+        if (isEven(it->first)) {
+            const int key = it->first;   // on lit AVANT erase
+            it = m1.erase(it);
+            std::cout << "supprime " << key << '\n';
+        } else {
+            ++it;
+        }
     }
 
     // Correction 2 (C++20) : l'algorithme gère lui-même les itérateurs.

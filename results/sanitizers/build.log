@@ -13,7 +13,7 @@
 -- Check for working C compiler: /usr/local/bin/gcc - skipped
 -- Detecting C compile features
 -- Detecting C compile features - done
--- Configuring done (1.8s)
+-- Configuring done (1.6s)
 -- Generating done (0.1s)
 -- Build files have been written to: /tmp/build-asan
 [1/63] Building CXX object CMakeFiles/storage_core.dir/src/CountingResource.cpp.o
@@ -21,48 +21,48 @@
 [3/63] Building CXX object CMakeFiles/audit_c1_erase_iterator.dir/audit/c1_erase_iterator.cpp.o
 [4/63] Building CXX object CMakeFiles/audit_c2_rehash_iterator.dir/audit/c2_rehash_iterator.cpp.o
 [5/63] Building CXX object CMakeFiles/storage_core.dir/src/SampleData.cpp.o
-[6/63] Building CXX object CMakeFiles/audit_c4_shared_cycle.dir/audit/c4_shared_cycle.cpp.o
+[6/63] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o
 [7/63] Building CXX object CMakeFiles/storage_core.dir/src/Sensor.cpp.o
-[8/63] Building CXX object CMakeFiles/audit_c2_rehash_iterator_bug.dir/audit/c2_rehash_iterator.cpp.o
-[9/63] Building CXX object CMakeFiles/storage_core.dir/src/Validator.cpp.o
+[8/63] Building CXX object CMakeFiles/audit_c4_shared_cycle.dir/audit/c4_shared_cycle.cpp.o
+[9/63] Building CXX object CMakeFiles/audit_c2_rehash_iterator_bug.dir/audit/c2_rehash_iterator.cpp.o
 [10/63] Building CXX object CMakeFiles/shared_weak_demo.dir/examples/shared_weak_demo.cpp.o
-[11/63] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o
+[11/63] Building CXX object CMakeFiles/audit_c5_pmr_lifetime_bug.dir/audit/c5_pmr_lifetime.cpp.o
 [12/63] Building CXX object CMakeFiles/storage_core.dir/src/InstrumentedStorage.cpp.o
 [13/63] Building CXX object CMakeFiles/audit_c4_shared_cycle_bug.dir/audit/c4_shared_cycle.cpp.o
-[14/63] Building CXX object CMakeFiles/audit_c3_dangling_observer_bug.dir/audit/c3_dangling_observer.cpp.o
-[15/63] Building CXX object CMakeFiles/audit_c7_recursive_destruction_bug.dir/audit/c7_recursive_destruction.cpp.o
-[16/63] Building CXX object CMakeFiles/audit_c7_recursive_destruction.dir/audit/c7_recursive_destruction.cpp.o
-[17/63] Building CXX object CMakeFiles/audit_c5_pmr_lifetime.dir/audit/c5_pmr_lifetime.cpp.o
-[18/63] Building CXX object CMakeFiles/audit_c5_pmr_lifetime_bug.dir/audit/c5_pmr_lifetime.cpp.o
-[19/63] Building CXX object CMakeFiles/audit_c3_dangling_observer.dir/audit/c3_dangling_observer.cpp.o
-[20/63] Building CXX object CMakeFiles/audit_c6_two_index_exception.dir/audit/c6_two_index_exception.cpp.o
-[21/63] Building CXX object CMakeFiles/storage_core.dir/src/TreeStorage.cpp.o
-[22/63] Building CXX object CMakeFiles/storage_core.dir/src/StorageFactory.cpp.o
-[23/63] Building CXX object CMakeFiles/storage_core.dir/src/HybridStorage.cpp.o
-[24/63] Building CXX object CMakeFiles/audit_c6_two_index_exception_bug.dir/audit/c6_two_index_exception.cpp.o
-[25/63] Building CXX object CMakeFiles/storage_core.dir/src/HashStorage.cpp.o
-[26/63] Building CXX object CMakeFiles/audit_c8_data_race_bug.dir/audit/c8_data_race.cpp.o
+[14/63] Building CXX object CMakeFiles/storage_core.dir/src/Validator.cpp.o
+[15/63] Building CXX object CMakeFiles/audit_c5_pmr_lifetime.dir/audit/c5_pmr_lifetime.cpp.o
+[16/63] Building CXX object CMakeFiles/audit_c3_dangling_observer_bug.dir/audit/c3_dangling_observer.cpp.o
+[17/63] Building CXX object CMakeFiles/audit_c3_dangling_observer.dir/audit/c3_dangling_observer.cpp.o
+[18/63] Building CXX object CMakeFiles/audit_c7_recursive_destruction.dir/audit/c7_recursive_destruction.cpp.o
+[19/63] Building CXX object CMakeFiles/audit_c7_recursive_destruction_bug.dir/audit/c7_recursive_destruction.cpp.o
+[20/63] Building CXX object CMakeFiles/storage_core.dir/src/TreeStorage.cpp.o
+[21/63] Building CXX object CMakeFiles/audit_c6_two_index_exception.dir/audit/c6_two_index_exception.cpp.o
+[22/63] Building CXX object CMakeFiles/storage_core.dir/src/HybridStorage.cpp.o
+[23/63] Building CXX object CMakeFiles/storage_core.dir/src/StorageFactory.cpp.o
+[24/63] Building CXX object CMakeFiles/storage_core.dir/src/HashStorage.cpp.o
+[25/63] Building CXX object CMakeFiles/audit_c8_data_race_bug.dir/audit/c8_data_race.cpp.o
+[26/63] Building CXX object CMakeFiles/audit_c6_two_index_exception_bug.dir/audit/c6_two_index_exception.cpp.o
 [27/63] Building CXX object CMakeFiles/audit_c8_data_race.dir/audit/c8_data_race.cpp.o
 [28/63] Building CXX object CMakeFiles/storage_core.dir/src/StorageEngine.cpp.o
-[29/63] Building CXX object _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o
-[30/63] Linking CXX static library libstorage_core.a
-[31/63] Linking CXX executable audit_c5_pmr_lifetime
-[32/63] Linking CXX executable audit_c4_shared_cycle_bug
-[33/63] Linking CXX executable audit_c2_rehash_iterator
-[34/63] Linking CXX executable audit_c1_erase_iterator
-[35/63] Linking CXX executable shared_weak_demo
-[36/63] Linking CXX executable audit_c4_shared_cycle
-[37/63] Linking CXX executable audit_c6_two_index_exception
-[38/63] Linking CXX executable audit_c1_erase_iterator_bug
-[39/63] Linking CXX executable audit_c5_pmr_lifetime_bug
-[40/63] Linking CXX executable audit_c2_rehash_iterator_bug
-[41/63] Linking CXX executable audit_c3_dangling_observer
-[42/63] Linking CXX executable audit_c3_dangling_observer_bug
-[43/63] Linking CXX executable audit_c6_two_index_exception_bug
-[44/63] Linking CXX executable audit_c7_recursive_destruction
-[45/63] Linking CXX executable audit_c7_recursive_destruction_bug
+[29/63] Linking CXX static library libstorage_core.a
+[30/63] Linking CXX executable audit_c1_erase_iterator_bug
+[31/63] Linking CXX executable shared_weak_demo
+[32/63] Linking CXX executable audit_c2_rehash_iterator
+[33/63] Linking CXX executable audit_c2_rehash_iterator_bug
+[34/63] Linking CXX executable audit_c3_dangling_observer_bug
+[35/63] Linking CXX executable audit_c1_erase_iterator
+[36/63] Linking CXX executable audit_c5_pmr_lifetime_bug
+[37/63] Linking CXX executable audit_c5_pmr_lifetime
+[38/63] Linking CXX executable audit_c4_shared_cycle_bug
+[39/63] Linking CXX executable audit_c4_shared_cycle
+[40/63] Linking CXX executable audit_c3_dangling_observer
+[41/63] Linking CXX executable audit_c7_recursive_destruction
+[42/63] Linking CXX executable audit_c7_recursive_destruction_bug
+[43/63] Linking CXX executable audit_c8_data_race_bug
+[44/63] Linking CXX executable audit_c6_two_index_exception_bug
+[45/63] Linking CXX executable audit_c6_two_index_exception
 [46/63] Linking CXX executable audit_c8_data_race
-[47/63] Linking CXX executable audit_c8_data_race_bug
+[47/63] Building CXX object _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o
 [48/63] Building CXX object CMakeFiles/sensor_console.dir/app/main.cpp.o
 [49/63] Linking CXX executable sensor_console
 [50/63] Building CXX object _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o
@@ -70,8 +70,8 @@
 [52/63] Building CXX object CMakeFiles/storage_tests.dir/tests/test_differential.cpp.o
 [53/63] Building CXX object CMakeFiles/storage_tests.dir/tests/test_pmr.cpp.o
 [54/63] Building CXX object CMakeFiles/storage_tests.dir/tests/test_decorator.cpp.o
-[55/63] Building CXX object CMakeFiles/storage_tests.dir/tests/test_contract.cpp.o
-[56/63] Building CXX object CMakeFiles/storage_tests.dir/tests/test_faults.cpp.o
+[55/63] Building CXX object CMakeFiles/storage_tests.dir/tests/test_faults.cpp.o
+[56/63] Building CXX object CMakeFiles/storage_tests.dir/tests/test_contract.cpp.o
 [57/63] Building CXX object CMakeFiles/storage_tests.dir/tests/test_engine.cpp.o
 [58/63] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o
 [59/63] Linking CXX static library lib/libgtest.a

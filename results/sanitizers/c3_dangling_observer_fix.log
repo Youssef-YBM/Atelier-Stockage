@@ -1,5 +1,0 @@
-[C3 FIX] copie via la Facade / pas d'observateur apres mutation
-vitesse lue avant erase = 58.6579
-get(5) apres erase = nullptr : oui
-copie toujours utilisable  : oui (vitesse 58.6579)
-OK

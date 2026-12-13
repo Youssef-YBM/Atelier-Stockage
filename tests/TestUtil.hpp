@@ -24,7 +24,7 @@ inline storage::Sensor sensor(int id, std::string type = "speed", bool active = 
     s.flow      = 1000.0 + id;
     s.occupancy = 20.0;
     s.value     = value;
-    s.timestamp = 1000 + id;
+    s.timestamp = 1000LL + id;   // calcul en 64 bits : `1000 + id` déborde pour id = INT_MAX (trouvé par UBSan)
     s.active    = active;
     return s;
 }

@@ -1,3 +1,0 @@
-[C6 BUG] hybride naif sans rollback
-  bad_alloc pendant l'insertion dans order
-  data.size() = 2, order.size() = 1  -> INVARIANT VIOLE

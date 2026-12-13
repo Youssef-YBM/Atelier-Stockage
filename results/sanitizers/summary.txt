@@ -1,22 +1,4 @@
-Date      : 2026-12-13 22:53:54 UTC
+Date      : 2026-12-13 22:55:31 UTC
 Compilo   : g++ (GCC) 15.3.0
 Noyau     : Linux 6.18.58.1-microsoft-standard-WSL2
 
-T09  suite complete ASan+UBSan+LSan : exit=8  98% tests passed, 3 tests failed out of 139
-
-c1_erase_iterator          fix exit=0    (aucun diagnostic)
-c1_erase_iterator          bug exit=0    (aucun diagnostic)
-c2_rehash_iterator         fix exit=0    (aucun diagnostic)
-c2_rehash_iterator         bug exit=134  Error: attempt to dereference a singular iterator.
-c3_dangling_observer       fix exit=0    (aucun diagnostic)
-c3_dangling_observer       bug exit=1    ERROR: AddressSanitizer: heap-use-after-free on address 0x7a743a5e00d0 at pc 0x000000402c3f bp 0x7ffd95f35990 
-c4_shared_cycle            fix exit=0    (aucun diagnostic)
-c4_shared_cycle            bug exit=1    ERROR: LeakSanitizer: detected memory leaks
-c5_pmr_lifetime            fix exit=0    (aucun diagnostic)
-c5_pmr_lifetime            bug exit=1    ERROR: AddressSanitizer: heap-use-after-free on address 0x776e933e1500 at pc 0x000000402a53 bp 0x7ffe719e8050 
-c6_two_index_exception     fix exit=0    (aucun diagnostic)
-c6_two_index_exception     bug exit=1    data.size() = 2, order.size() = 1  -> INVARIANT VIOLE
-c7_recursive_destruction   fix exit=0    (aucun diagnostic)
-c7_recursive_destruction   bug exit=1    ERROR: AddressSanitizer: stack-overflow on address 0x7fff19c12ff8 (pc 0x00000040133c bp 0x7fff19c13010 sp 0x7f
-c8_data_race_tsan          fix exit=0    (aucun diagnostic)
-c8_data_race_tsan          bug exit=66   WARNING: ThreadSanitizer: data race (pid=845)
