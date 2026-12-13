@@ -52,6 +52,7 @@
 #include <set>
 #include <sstream>
 #include <string>
+#include <tuple>
 #include <vector>
 
 #if defined(__GNUC__) || defined(__clang__)
@@ -484,9 +485,16 @@ template <class S>
 void dispatchFor(const Config& c, const Dataset& d, Recorder& rec, StorageKind k, int r) {
     S st;
     for (auto i : d.randomOrder) st.put(d.sensors[i]);
-    std::uint64_t s1 = 0, s2 = 0;
-    const auto nsV = timeNs([&] { s1 = lookupVirtual(st, d.hitKeys); doNotOptimize(s1); });
-    const auto nsD = timeNs([&] { s2 = lookupDirect(st, d.hitKeys); doNotOptimize(s2); });
+    // Passe de chauffe NON mesurée : sans elle, la première variante mesurée
+    // paierait seule le cache froid juste après le remplissage (biais observé
+    // lors d'un premier essai). L'ordre des deux variantes alterne ensuite à
+    // chaque répétition.
+    doNotOptimize(lookupDirect(st, d.hitKeys));
+    std::uint64_t s1 = 0, s2 = 0, nsV = 0, nsD = 0;
+    auto measureV = [&] { nsV = timeNs([&] { s1 = lookupVirtual(st, d.hitKeys); doNotOptimize(s1); }); };
+    auto measureD = [&] { nsD = timeNs([&] { s2 = lookupDirect(st, d.hitKeys); doNotOptimize(s2); }); };
+    if (((r % 2) + 2) % 2 == 0) { measureV(); measureD(); }
+    else                        { measureD(); measureV(); }
     rec.sample("B07_dispatch", toString(k), "virtual", d.n, r, d.n, nsV, s1, d.sumIds);
     rec.sample("B07_dispatch", toString(k), "direct", d.n, r, d.n, nsD, s2, d.sumIds);
     (void)c;
