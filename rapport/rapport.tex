@@ -14,9 +14,9 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{textcomp}
-% shorthands=off : babel-french ne rend plus « ; : ! ? » actifs. Sinon TikZ
-% ne reconnaît plus le « ; » qui termine ses chemins (erreur « Giving up on this path »).
-\usepackage[french,shorthands=off]{babel}
+% Ponctuation active de babel-french (; : ! ?) : désactivée par \shorthandoff
+% dans chaque groupe qui contient du TikZ (sinon « Giving up on this path »).
+\usepackage[french]{babel}
 
 % ---------------------------------------------------------------- Mise en page
 \usepackage[a4paper,margin=2.3cm,headheight=14pt]{geometry}
@@ -42,7 +42,7 @@
 \usepackage[table]{xcolor}
 \usepackage{listings}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,calc,shapes.multipart,babel}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.multipart}
 \usepackage[most]{tcolorbox}
 \usepackage{hyperref}
 
@@ -119,7 +119,7 @@
 \begin{document}
 
 % ----------------------------------------------------------- Page de garde ---
-\begin{titlepage}
+\begin{titlepage}\shorthandoff{;:!?}
 \begin{tikzpicture}[remember picture,overlay]
   \fill[ssblue] (current page.north west) rectangle ([yshift=-5.2cm]current page.north east);
   \fill[ssteal] ([yshift=-5.2cm]current page.north west) rectangle ([yshift=-5.45cm]current page.north east);
@@ -333,6 +333,7 @@ PlantUML complète se trouve dans \code{docs/uml\_class.puml}.
 
 \begin{figure}[H]
 \centering
+\shorthandoff{;:!?}%
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
   cls/.style={draw=ssblue,fill=white,rectangle split,rectangle split parts=2,
@@ -506,6 +507,7 @@ void HybridStorage::insertNew(const Sensor& s) {
 
 \begin{figure}[H]
 \centering
+\shorthandoff{;:!?}%
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[font=\scriptsize,
   part/.style={draw=ssblue,fill=sslight,minimum width=2.3cm,minimum height=0.8cm,align=center},
