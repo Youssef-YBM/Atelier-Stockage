@@ -58,7 +58,7 @@ std::string cpuBrand() {
     return b == std::string::npos ? s : s.substr(b);
 }
 
-std::string gib(unsigned long long bytes) {
+[[maybe_unused]] std::string gib(unsigned long long bytes) {   // utilisée seulement sous Windows
     std::ostringstream os;
     os.setf(std::ios::fixed);
     os.precision(1);
