@@ -1,0 +1,365 @@
+Internal ctest changing into directory: /tmp/build-asan
+Test project /tmp/build-asan
+        Start   1: Validator.AccepteUnCapteurValide
+  1/139 Test   #1: Validator.AccepteUnCapteurValide .......................................................................................   Passed    0.02 sec
+        Start   2: Validator.AccepteLesBornesInclusives
+  2/139 Test   #2: Validator.AccepteLesBornesInclusives ...................................................................................   Passed    0.02 sec
+        Start   3: Validator.RefuseIdNulOuNegatif
+  3/139 Test   #3: Validator.RefuseIdNulOuNegatif .........................................................................................   Passed    0.01 sec
+        Start   4: Validator.RefuseTextesVidesOuTropLongs
+  4/139 Test   #4: Validator.RefuseTextesVidesOuTropLongs .................................................................................   Passed    0.02 sec
+        Start   5: Validator.RefuseTypeInconnu
+  5/139 Test   #5: Validator.RefuseTypeInconnu ............................................................................................   Passed    0.02 sec
+        Start   6: Validator.RefuseValeursHorsPlage
+  6/139 Test   #6: Validator.RefuseValeursHorsPlage .......................................................................................   Passed    0.01 sec
+        Start   7: Validator.RefuseNaNEtInfini
+  7/139 Test   #7: Validator.RefuseNaNEtInfini ............................................................................................   Passed    0.02 sec
+        Start   8: Validator.CheckLeveInvalidSensorErrorAvecTousLesProblemes
+  8/139 Test   #8: Validator.CheckLeveInvalidSensorErrorAvecTousLesProblemes ..............................................................   Passed    0.02 sec
+        Start   9: Errors.HierarchieAttrapableParLaRacine
+  9/139 Test   #9: Errors.HierarchieAttrapableParLaRacine .................................................................................   Passed    0.01 sec
+        Start  10: Errors.LesErreursDeCleMemorisentLaCle
+ 10/139 Test  #10: Errors.LesErreursDeCleMemorisentLaCle ..................................................................................   Passed    0.01 sec
+        Start  11: Sensor.ApplyPatchNeModifiePasLOriginal
+ 11/139 Test  #11: Sensor.ApplyPatchNeModifiePasLOriginal .................................................................................   Passed    0.01 sec
+        Start  12: Sensor.EgaliteChampParChamp
+ 12/139 Test  #12: Sensor.EgaliteChampParChamp ............................................................................................   Passed    0.01 sec
+        Start  13: Sensor.AffichageContientLesChampsPrincipaux
+ 13/139 Test  #13: Sensor.AffichageContientLesChampsPrincipaux ............................................................................   Passed    0.01 sec
+        Start  14: FunctionRef.AppelleUneLambdaAvecCapture
+ 14/139 Test  #14: FunctionRef.AppelleUneLambdaAvecCapture ................................................................................   Passed    0.01 sec
+        Start  15: FunctionRef.NeFaitQueDeuxPointeurs
+ 15/139 Test  #15: FunctionRef.NeFaitQueDeuxPointeurs .....................................................................................   Passed    0.02 sec
+        Start  16: IStorage.InterfaceNonCopiableNonDeplacable
+ 16/139 Test  #16: IStorage.InterfaceNonCopiableNonDeplacable .............................................................................   Passed    0.01 sec
+        Start  17: FaultInjectionHybrid.EchecSurLeSecondIndexDeclencheLeRollback
+ 17/139 Test  #17: FaultInjectionHybrid.EchecSurLeSecondIndexDeclencheLeRollback ..........................................................   Passed    0.01 sec
+        Start  18: CountingResource.CompteAllocationsEtOctets
+ 18/139 Test  #18: CountingResource.CompteAllocationsEtOctets .............................................................................   Passed    0.01 sec
+        Start  19: CountingResource.FailAfterEstAUnCoup
+ 19/139 Test  #19: CountingResource.FailAfterEstAUnCoup ...................................................................................   Passed    0.01 sec
+        Start  20: PmrStrategies.TreeAlloueExactementUnNoeudParElement
+ 20/139 Test  #20: PmrStrategies.TreeAlloueExactementUnNoeudParElement ....................................................................   Passed    0.02 sec
+        Start  21: PmrStrategies.HashAlloueNoeudsPlusTableauDeBuckets
+ 21/139 Test  #21: PmrStrategies.HashAlloueNoeudsPlusTableauDeBuckets .....................................................................   Passed    0.02 sec
+        Start  22: PmrStrategies.HashAvecReserveEviteLesRehash
+ 22/139 Test  #22: PmrStrategies.HashAvecReserveEviteLesRehash ............................................................................   Passed    0.02 sec
+        Start  23: PmrStrategies.HybridAlloueAuMoinsDeuxNoeudsParElement
+ 23/139 Test  #23: PmrStrategies.HybridAlloueAuMoinsDeuxNoeudsParElement ..................................................................   Passed    0.05 sec
+        Start  24: PmrRelease.ClearDUnUnorderedMapGardeSonTableauDeBuckets
+ 24/139 Test  #24: PmrRelease.ClearDUnUnorderedMapGardeSonTableauDeBuckets ................................................................   Passed    0.06 sec
+        Start  25: PmrLevels.DevantOuDerriereLePool
+ 25/139 Test  #25: PmrLevels.DevantOuDerriereLePool .......................................................................................   Passed    0.02 sec
+        Start  26: Strategies/StorageContract.StockageVide/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 26/139 Test  #26: Strategies/StorageContract.StockageVide/Tree  # GetParam() = 4-byte object <00-00 00-00> ...............................   Passed    0.01 sec
+        Start  27: Strategies/StorageContract.StockageVide/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 27/139 Test  #27: Strategies/StorageContract.StockageVide/Hash  # GetParam() = 4-byte object <01-00 00-00> ...............................   Passed    0.01 sec
+        Start  28: Strategies/StorageContract.StockageVide/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 28/139 Test  #28: Strategies/StorageContract.StockageVide/Hybrid  # GetParam() = 4-byte object <02-00 00-00> .............................   Passed    0.01 sec
+        Start  29: Strategies/StorageContract.T01_InsertionEtRecherche/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 29/139 Test  #29: Strategies/StorageContract.T01_InsertionEtRecherche/Tree  # GetParam() = 4-byte object <00-00 00-00> ...................   Passed    0.02 sec
+        Start  30: Strategies/StorageContract.T01_InsertionEtRecherche/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 30/139 Test  #30: Strategies/StorageContract.T01_InsertionEtRecherche/Hash  # GetParam() = 4-byte object <01-00 00-00> ...................   Passed    0.01 sec
+        Start  31: Strategies/StorageContract.T01_InsertionEtRecherche/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 31/139 Test  #31: Strategies/StorageContract.T01_InsertionEtRecherche/Hybrid  # GetParam() = 4-byte object <02-00 00-00> .................   Passed    0.01 sec
+        Start  32: Strategies/StorageContract.T02_DoublonAddLeveEtNeModifieRien/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 32/139 Test  #32: Strategies/StorageContract.T02_DoublonAddLeveEtNeModifieRien/Tree  # GetParam() = 4-byte object <00-00 00-00> ..........   Passed    0.01 sec
+        Start  33: Strategies/StorageContract.T02_DoublonAddLeveEtNeModifieRien/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 33/139 Test  #33: Strategies/StorageContract.T02_DoublonAddLeveEtNeModifieRien/Hash  # GetParam() = 4-byte object <01-00 00-00> ..........   Passed    0.01 sec
+        Start  34: Strategies/StorageContract.T02_DoublonAddLeveEtNeModifieRien/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 34/139 Test  #34: Strategies/StorageContract.T02_DoublonAddLeveEtNeModifieRien/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ........   Passed    0.02 sec
+        Start  35: Strategies/StorageContract.T02_DoublonPutRemplaceEtRenvoieFalse/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 35/139 Test  #35: Strategies/StorageContract.T02_DoublonPutRemplaceEtRenvoieFalse/Tree  # GetParam() = 4-byte object <00-00 00-00> .......   Passed    0.02 sec
+        Start  36: Strategies/StorageContract.T02_DoublonPutRemplaceEtRenvoieFalse/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 36/139 Test  #36: Strategies/StorageContract.T02_DoublonPutRemplaceEtRenvoieFalse/Hash  # GetParam() = 4-byte object <01-00 00-00> .......   Passed    0.02 sec
+        Start  37: Strategies/StorageContract.T02_DoublonPutRemplaceEtRenvoieFalse/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 37/139 Test  #37: Strategies/StorageContract.T02_DoublonPutRemplaceEtRenvoieFalse/Hybrid  # GetParam() = 4-byte object <02-00 00-00> .....   Passed    0.01 sec
+        Start  38: Strategies/StorageContract.T03_ModificationEtSuppression/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 38/139 Test  #38: Strategies/StorageContract.T03_ModificationEtSuppression/Tree  # GetParam() = 4-byte object <00-00 00-00> ..............   Passed    0.02 sec
+        Start  39: Strategies/StorageContract.T03_ModificationEtSuppression/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 39/139 Test  #39: Strategies/StorageContract.T03_ModificationEtSuppression/Hash  # GetParam() = 4-byte object <01-00 00-00> ..............   Passed    0.01 sec
+        Start  40: Strategies/StorageContract.T03_ModificationEtSuppression/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 40/139 Test  #40: Strategies/StorageContract.T03_ModificationEtSuppression/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ............   Passed    0.02 sec
+        Start  41: Strategies/StorageContract.T04_CleInexistante/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 41/139 Test  #41: Strategies/StorageContract.T04_CleInexistante/Tree  # GetParam() = 4-byte object <00-00 00-00> .........................   Passed    0.02 sec
+        Start  42: Strategies/StorageContract.T04_CleInexistante/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 42/139 Test  #42: Strategies/StorageContract.T04_CleInexistante/Hash  # GetParam() = 4-byte object <01-00 00-00> .........................   Passed    0.02 sec
+        Start  43: Strategies/StorageContract.T04_CleInexistante/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 43/139 Test  #43: Strategies/StorageContract.T04_CleInexistante/Hybrid  # GetParam() = 4-byte object <02-00 00-00> .......................   Passed    0.01 sec
+        Start  44: Strategies/StorageContract.T05_IntervalleBornesInclusivesEtTri/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 44/139 Test  #44: Strategies/StorageContract.T05_IntervalleBornesInclusivesEtTri/Tree  # GetParam() = 4-byte object <00-00 00-00> ........   Passed    0.01 sec
+        Start  45: Strategies/StorageContract.T05_IntervalleBornesInclusivesEtTri/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 45/139 Test  #45: Strategies/StorageContract.T05_IntervalleBornesInclusivesEtTri/Hash  # GetParam() = 4-byte object <01-00 00-00> ........   Passed    0.02 sec
+        Start  46: Strategies/StorageContract.T05_IntervalleBornesInclusivesEtTri/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 46/139 Test  #46: Strategies/StorageContract.T05_IntervalleBornesInclusivesEtTri/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ......   Passed    0.01 sec
+        Start  47: Strategies/StorageContract.T05_IntervalleVideInverseOuHorsBornes/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 47/139 Test  #47: Strategies/StorageContract.T05_IntervalleVideInverseOuHorsBornes/Tree  # GetParam() = 4-byte object <00-00 00-00> ......   Passed    0.02 sec
+        Start  48: Strategies/StorageContract.T05_IntervalleVideInverseOuHorsBornes/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 48/139 Test  #48: Strategies/StorageContract.T05_IntervalleVideInverseOuHorsBornes/Hash  # GetParam() = 4-byte object <01-00 00-00> ......   Passed    0.01 sec
+        Start  49: Strategies/StorageContract.T05_IntervalleVideInverseOuHorsBornes/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 49/139 Test  #49: Strategies/StorageContract.T05_IntervalleVideInverseOuHorsBornes/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ....   Passed    0.01 sec
+        Start  50: Strategies/StorageContract.T05_IntervalleAuxLimitesDeInt/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 50/139 Test  #50: Strategies/StorageContract.T05_IntervalleAuxLimitesDeInt/Tree  # GetParam() = 4-byte object <00-00 00-00> ..............***Failed    0.06 sec
+Running main() from /tmp/build-asan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Strategies/StorageContract.T05_IntervalleAuxLimitesDeInt/Tree
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Strategies/StorageContract
+[ RUN      ] Strategies/StorageContract.T05_IntervalleAuxLimitesDeInt/Tree
+/src/tests/TestUtil.hpp:27:24: runtime error: signed integer overflow: 2147483647 + 1000 cannot be represented in type 'int'
+    #0 0x0000004573b9 in testutil::sensor(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double) /src/tests/TestUtil.hpp:27
+    #1 0x000000432f96 in StorageContract_T05_IntervalleAuxLimitesDeInt_Test::TestBody() /src/tests/test_contract.cpp:116
+    #2 0x0000005a1ff5 in void testing::internal::HandleSehExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:2664
+    #3 0x0000005a1ff5 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:2700
+    #4 0x000000592301 in testing::Test::Run() /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:2739
+    #5 0x00000059244c in testing::TestInfo::Run() /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:2885
+    #6 0x000000594626 in testing::TestSuite::Run() /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:3063
+    #7 0x00000059a23b in testing::internal::UnitTestImpl::RunAllTests() /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:6054
+    #8 0x0000005a23ee in bool testing::internal::HandleSehExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:2664
+    #9 0x0000005a23ee in bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:2700
+    #10 0x0000005924bd in testing::UnitTest::Run() /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:5594
+    #11 0x00000056dd01 in RUN_ALL_TESTS() /tmp/build-asan/_deps/googletest-src/googletest/include/gtest/gtest.h:2334
+    #12 0x00000056dd01 in main /tmp/build-asan/_deps/googletest-src/googletest/src/gtest_main.cc:64
+    #13 0x7fce8de41ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #14 0x7fce8de41d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #15 0x000000409ea0 in _start (/tmp/build-asan/storage_tests+0x409ea0)
+
+
+        Start  51: Strategies/StorageContract.T05_IntervalleAuxLimitesDeInt/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 51/139 Test  #51: Strategies/StorageContract.T05_IntervalleAuxLimitesDeInt/Hash  # GetParam() = 4-byte object <01-00 00-00> ..............***Failed    0.06 sec
+Running main() from /tmp/build-asan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Strategies/StorageContract.T05_IntervalleAuxLimitesDeInt/Hash
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Strategies/StorageContract
+[ RUN      ] Strategies/StorageContract.T05_IntervalleAuxLimitesDeInt/Hash
+/src/tests/TestUtil.hpp:27:24: runtime error: signed integer overflow: 2147483647 + 1000 cannot be represented in type 'int'
+    #0 0x0000004573b9 in testutil::sensor(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double) /src/tests/TestUtil.hpp:27
+    #1 0x000000432f96 in StorageContract_T05_IntervalleAuxLimitesDeInt_Test::TestBody() /src/tests/test_contract.cpp:116
+    #2 0x0000005a1ff5 in void testing::internal::HandleSehExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:2664
+    #3 0x0000005a1ff5 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:2700
+    #4 0x000000592301 in testing::Test::Run() /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:2739
+    #5 0x00000059244c in testing::TestInfo::Run() /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:2885
+    #6 0x000000594626 in testing::TestSuite::Run() /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:3063
+    #7 0x00000059a23b in testing::internal::UnitTestImpl::RunAllTests() /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:6054
+    #8 0x0000005a23ee in bool testing::internal::HandleSehExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:2664
+    #9 0x0000005a23ee in bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:2700
+    #10 0x0000005924bd in testing::UnitTest::Run() /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:5594
+    #11 0x00000056dd01 in RUN_ALL_TESTS() /tmp/build-asan/_deps/googletest-src/googletest/include/gtest/gtest.h:2334
+    #12 0x00000056dd01 in main /tmp/build-asan/_deps/googletest-src/googletest/src/gtest_main.cc:64
+    #13 0x72698eaa8ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #14 0x72698eaa8d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #15 0x000000409ea0 in _start (/tmp/build-asan/storage_tests+0x409ea0)
+
+
+        Start  52: Strategies/StorageContract.T05_IntervalleAuxLimitesDeInt/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 52/139 Test  #52: Strategies/StorageContract.T05_IntervalleAuxLimitesDeInt/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ............***Failed    0.06 sec
+Running main() from /tmp/build-asan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Strategies/StorageContract.T05_IntervalleAuxLimitesDeInt/Hybrid
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Strategies/StorageContract
+[ RUN      ] Strategies/StorageContract.T05_IntervalleAuxLimitesDeInt/Hybrid
+/src/tests/TestUtil.hpp:27:24: runtime error: signed integer overflow: 2147483647 + 1000 cannot be represented in type 'int'
+    #0 0x0000004573b9 in testutil::sensor(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, double) /src/tests/TestUtil.hpp:27
+    #1 0x000000432f96 in StorageContract_T05_IntervalleAuxLimitesDeInt_Test::TestBody() /src/tests/test_contract.cpp:116
+    #2 0x0000005a1ff5 in void testing::internal::HandleSehExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:2664
+    #3 0x0000005a1ff5 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:2700
+    #4 0x000000592301 in testing::Test::Run() /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:2739
+    #5 0x00000059244c in testing::TestInfo::Run() /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:2885
+    #6 0x000000594626 in testing::TestSuite::Run() /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:3063
+    #7 0x00000059a23b in testing::internal::UnitTestImpl::RunAllTests() /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:6054
+    #8 0x0000005a23ee in bool testing::internal::HandleSehExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:2664
+    #9 0x0000005a23ee in bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:2700
+    #10 0x0000005924bd in testing::UnitTest::Run() /tmp/build-asan/_deps/googletest-src/googletest/src/gtest.cc:5594
+    #11 0x00000056dd01 in RUN_ALL_TESTS() /tmp/build-asan/_deps/googletest-src/googletest/include/gtest/gtest.h:2334
+    #12 0x00000056dd01 in main /tmp/build-asan/_deps/googletest-src/googletest/src/gtest_main.cc:64
+    #13 0x73530edbcca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #14 0x73530edbcd64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+    #15 0x000000409ea0 in _start (/tmp/build-asan/storage_tests+0x409ea0)
+
+
+        Start  53: Strategies/StorageContract.ParcoursOrdonneCroissant/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 53/139 Test  #53: Strategies/StorageContract.ParcoursOrdonneCroissant/Tree  # GetParam() = 4-byte object <00-00 00-00> ...................   Passed    0.01 sec
+        Start  54: Strategies/StorageContract.ParcoursOrdonneCroissant/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 54/139 Test  #54: Strategies/StorageContract.ParcoursOrdonneCroissant/Hash  # GetParam() = 4-byte object <01-00 00-00> ...................   Passed    0.01 sec
+        Start  55: Strategies/StorageContract.ParcoursOrdonneCroissant/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 55/139 Test  #55: Strategies/StorageContract.ParcoursOrdonneCroissant/Hybrid  # GetParam() = 4-byte object <02-00 00-00> .................   Passed    0.01 sec
+        Start  56: Strategies/StorageContract.ParcoursNonOrdonneVisiteToutUneFois/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 56/139 Test  #56: Strategies/StorageContract.ParcoursNonOrdonneVisiteToutUneFois/Tree  # GetParam() = 4-byte object <00-00 00-00> ........   Passed    0.01 sec
+        Start  57: Strategies/StorageContract.ParcoursNonOrdonneVisiteToutUneFois/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 57/139 Test  #57: Strategies/StorageContract.ParcoursNonOrdonneVisiteToutUneFois/Hash  # GetParam() = 4-byte object <01-00 00-00> ........   Passed    0.02 sec
+        Start  58: Strategies/StorageContract.ParcoursNonOrdonneVisiteToutUneFois/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 58/139 Test  #58: Strategies/StorageContract.ParcoursNonOrdonneVisiteToutUneFois/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ......   Passed    0.02 sec
+        Start  59: Strategies/StorageContract.ClearVideToutEtResteUtilisable/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 59/139 Test  #59: Strategies/StorageContract.ClearVideToutEtResteUtilisable/Tree  # GetParam() = 4-byte object <00-00 00-00> .............   Passed    0.02 sec
+        Start  60: Strategies/StorageContract.ClearVideToutEtResteUtilisable/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 60/139 Test  #60: Strategies/StorageContract.ClearVideToutEtResteUtilisable/Hash  # GetParam() = 4-byte object <01-00 00-00> .............   Passed    0.01 sec
+        Start  61: Strategies/StorageContract.ClearVideToutEtResteUtilisable/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 61/139 Test  #61: Strategies/StorageContract.ClearVideToutEtResteUtilisable/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ...........   Passed    0.01 sec
+        Start  62: Strategies/StorageContract.AdresseStableApresInsertionsMassives/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 62/139 Test  #62: Strategies/StorageContract.AdresseStableApresInsertionsMassives/Tree  # GetParam() = 4-byte object <00-00 00-00> .......   Passed    0.10 sec
+        Start  63: Strategies/StorageContract.AdresseStableApresInsertionsMassives/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 63/139 Test  #63: Strategies/StorageContract.AdresseStableApresInsertionsMassives/Hash  # GetParam() = 4-byte object <01-00 00-00> .......   Passed    0.08 sec
+        Start  64: Strategies/StorageContract.AdresseStableApresInsertionsMassives/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 64/139 Test  #64: Strategies/StorageContract.AdresseStableApresInsertionsMassives/Hybrid  # GetParam() = 4-byte object <02-00 00-00> .....   Passed    0.70 sec
+        Start  65: Strategies/StorageContract.NomDeLaStrategie/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 65/139 Test  #65: Strategies/StorageContract.NomDeLaStrategie/Tree  # GetParam() = 4-byte object <00-00 00-00> ...........................   Passed    0.01 sec
+        Start  66: Strategies/StorageContract.NomDeLaStrategie/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 66/139 Test  #66: Strategies/StorageContract.NomDeLaStrategie/Hash  # GetParam() = 4-byte object <01-00 00-00> ...........................   Passed    0.01 sec
+        Start  67: Strategies/StorageContract.NomDeLaStrategie/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 67/139 Test  #67: Strategies/StorageContract.NomDeLaStrategie/Hybrid  # GetParam() = 4-byte object <02-00 00-00> .........................   Passed    0.01 sec
+        Start  68: Strategies/Differential.DixMilleOperationsAleatoires/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 68/139 Test  #68: Strategies/Differential.DixMilleOperationsAleatoires/Tree  # GetParam() = 4-byte object <00-00 00-00> ..................   Passed    0.11 sec
+        Start  69: Strategies/Differential.DixMilleOperationsAleatoires/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 69/139 Test  #69: Strategies/Differential.DixMilleOperationsAleatoires/Hash  # GetParam() = 4-byte object <01-00 00-00> ..................   Passed    0.10 sec
+        Start  70: Strategies/Differential.DixMilleOperationsAleatoires/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 70/139 Test  #70: Strategies/Differential.DixMilleOperationsAleatoires/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ................   Passed    0.40 sec
+        Start  71: Strategies/EngineTest.T06_FiltrageParTypeEtatLocalisation/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 71/139 Test  #71: Strategies/EngineTest.T06_FiltrageParTypeEtatLocalisation/Tree  # GetParam() = 4-byte object <00-00 00-00> .............   Passed    0.01 sec
+        Start  72: Strategies/EngineTest.T06_FiltrageParTypeEtatLocalisation/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 72/139 Test  #72: Strategies/EngineTest.T06_FiltrageParTypeEtatLocalisation/Hash  # GetParam() = 4-byte object <01-00 00-00> .............   Passed    0.01 sec
+        Start  73: Strategies/EngineTest.T06_FiltrageParTypeEtatLocalisation/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 73/139 Test  #73: Strategies/EngineTest.T06_FiltrageParTypeEtatLocalisation/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ...........   Passed    0.01 sec
+        Start  74: Strategies/EngineTest.T06_Statistiques/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 74/139 Test  #74: Strategies/EngineTest.T06_Statistiques/Tree  # GetParam() = 4-byte object <00-00 00-00> ................................   Passed    0.01 sec
+        Start  75: Strategies/EngineTest.T06_Statistiques/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 75/139 Test  #75: Strategies/EngineTest.T06_Statistiques/Hash  # GetParam() = 4-byte object <01-00 00-00> ................................   Passed    0.01 sec
+        Start  76: Strategies/EngineTest.T06_Statistiques/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 76/139 Test  #76: Strategies/EngineTest.T06_Statistiques/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ..............................   Passed    0.01 sec
+        Start  77: Strategies/EngineTest.StatistiquesMoteurVideSansDivisionParZero/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 77/139 Test  #77: Strategies/EngineTest.StatistiquesMoteurVideSansDivisionParZero/Tree  # GetParam() = 4-byte object <00-00 00-00> .......   Passed    0.01 sec
+        Start  78: Strategies/EngineTest.StatistiquesMoteurVideSansDivisionParZero/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 78/139 Test  #78: Strategies/EngineTest.StatistiquesMoteurVideSansDivisionParZero/Hash  # GetParam() = 4-byte object <01-00 00-00> .......   Passed    0.01 sec
+        Start  79: Strategies/EngineTest.StatistiquesMoteurVideSansDivisionParZero/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 79/139 Test  #79: Strategies/EngineTest.StatistiquesMoteurVideSansDivisionParZero/Hybrid  # GetParam() = 4-byte object <02-00 00-00> .....   Passed    0.02 sec
+        Start  80: Strategies/EngineTest.T07_ChangementDeStrategieSansPerte/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 80/139 Test  #80: Strategies/EngineTest.T07_ChangementDeStrategieSansPerte/Tree  # GetParam() = 4-byte object <00-00 00-00> ..............   Passed    0.15 sec
+        Start  81: Strategies/EngineTest.T07_ChangementDeStrategieSansPerte/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 81/139 Test  #81: Strategies/EngineTest.T07_ChangementDeStrategieSansPerte/Hash  # GetParam() = 4-byte object <01-00 00-00> ..............   Passed    0.19 sec
+        Start  82: Strategies/EngineTest.T07_ChangementDeStrategieSansPerte/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 82/139 Test  #82: Strategies/EngineTest.T07_ChangementDeStrategieSansPerte/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ............   Passed    0.38 sec
+        Start  83: Strategies/EngineTest.T07_ChangementVersLaMemeStrategieNeFaitRien/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 83/139 Test  #83: Strategies/EngineTest.T07_ChangementVersLaMemeStrategieNeFaitRien/Tree  # GetParam() = 4-byte object <00-00 00-00> .....   Passed    0.02 sec
+        Start  84: Strategies/EngineTest.T07_ChangementVersLaMemeStrategieNeFaitRien/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 84/139 Test  #84: Strategies/EngineTest.T07_ChangementVersLaMemeStrategieNeFaitRien/Hash  # GetParam() = 4-byte object <01-00 00-00> .....   Passed    0.02 sec
+        Start  85: Strategies/EngineTest.T07_ChangementVersLaMemeStrategieNeFaitRien/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 85/139 Test  #85: Strategies/EngineTest.T07_ChangementVersLaMemeStrategieNeFaitRien/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ...   Passed    0.02 sec
+        Start  86: Strategies/EngineTest.T08_DonneesInvalidesRefuseesRienNInsere/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 86/139 Test  #86: Strategies/EngineTest.T08_DonneesInvalidesRefuseesRienNInsere/Tree  # GetParam() = 4-byte object <00-00 00-00> .........   Passed    0.02 sec
+        Start  87: Strategies/EngineTest.T08_DonneesInvalidesRefuseesRienNInsere/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 87/139 Test  #87: Strategies/EngineTest.T08_DonneesInvalidesRefuseesRienNInsere/Hash  # GetParam() = 4-byte object <01-00 00-00> .........   Passed    0.02 sec
+        Start  88: Strategies/EngineTest.T08_DonneesInvalidesRefuseesRienNInsere/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 88/139 Test  #88: Strategies/EngineTest.T08_DonneesInvalidesRefuseesRienNInsere/Hybrid  # GetParam() = 4-byte object <02-00 00-00> .......   Passed    0.02 sec
+        Start  89: Strategies/EngineTest.T08_PutInvalideNEcrasePasLExistant/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 89/139 Test  #89: Strategies/EngineTest.T08_PutInvalideNEcrasePasLExistant/Tree  # GetParam() = 4-byte object <00-00 00-00> ..............   Passed    0.01 sec
+        Start  90: Strategies/EngineTest.T08_PutInvalideNEcrasePasLExistant/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 90/139 Test  #90: Strategies/EngineTest.T08_PutInvalideNEcrasePasLExistant/Hash  # GetParam() = 4-byte object <01-00 00-00> ..............   Passed    0.01 sec
+        Start  91: Strategies/EngineTest.T08_PutInvalideNEcrasePasLExistant/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 91/139 Test  #91: Strategies/EngineTest.T08_PutInvalideNEcrasePasLExistant/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ............   Passed    0.01 sec
+        Start  92: Strategies/EngineTest.T08_PatchInvalideLaisseLeCapteurIntact/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 92/139 Test  #92: Strategies/EngineTest.T08_PatchInvalideLaisseLeCapteurIntact/Tree  # GetParam() = 4-byte object <00-00 00-00> ..........   Passed    0.01 sec
+        Start  93: Strategies/EngineTest.T08_PatchInvalideLaisseLeCapteurIntact/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 93/139 Test  #93: Strategies/EngineTest.T08_PatchInvalideLaisseLeCapteurIntact/Hash  # GetParam() = 4-byte object <01-00 00-00> ..........   Passed    0.02 sec
+        Start  94: Strategies/EngineTest.T08_PatchInvalideLaisseLeCapteurIntact/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 94/139 Test  #94: Strategies/EngineTest.T08_PatchInvalideLaisseLeCapteurIntact/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ........   Passed    0.01 sec
+        Start  95: Strategies/EngineTest.T08_UpdateEtDoublonsViaLaFacade/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 95/139 Test  #95: Strategies/EngineTest.T08_UpdateEtDoublonsViaLaFacade/Tree  # GetParam() = 4-byte object <00-00 00-00> .................   Passed    0.01 sec
+        Start  96: Strategies/EngineTest.T08_UpdateEtDoublonsViaLaFacade/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 96/139 Test  #96: Strategies/EngineTest.T08_UpdateEtDoublonsViaLaFacade/Hash  # GetParam() = 4-byte object <01-00 00-00> .................   Passed    0.01 sec
+        Start  97: Strategies/EngineTest.T08_UpdateEtDoublonsViaLaFacade/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+ 97/139 Test  #97: Strategies/EngineTest.T08_UpdateEtDoublonsViaLaFacade/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ...............   Passed    0.01 sec
+        Start  98: Strategies/EngineTest.FindRenvoieUneCopieIndependante/Tree  # GetParam() = 4-byte object <00-00 00-00>
+ 98/139 Test  #98: Strategies/EngineTest.FindRenvoieUneCopieIndependante/Tree  # GetParam() = 4-byte object <00-00 00-00> .................   Passed    0.01 sec
+        Start  99: Strategies/EngineTest.FindRenvoieUneCopieIndependante/Hash  # GetParam() = 4-byte object <01-00 00-00>
+ 99/139 Test  #99: Strategies/EngineTest.FindRenvoieUneCopieIndependante/Hash  # GetParam() = 4-byte object <01-00 00-00> .................   Passed    0.01 sec
+        Start 100: Strategies/EngineTest.FindRenvoieUneCopieIndependante/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+100/139 Test #100: Strategies/EngineTest.FindRenvoieUneCopieIndependante/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ...............   Passed    0.01 sec
+        Start 101: Strategies/EngineTest.RangeEtAfficherTout/Tree  # GetParam() = 4-byte object <00-00 00-00>
+101/139 Test #101: Strategies/EngineTest.RangeEtAfficherTout/Tree  # GetParam() = 4-byte object <00-00 00-00> .............................   Passed    0.01 sec
+        Start 102: Strategies/EngineTest.RangeEtAfficherTout/Hash  # GetParam() = 4-byte object <01-00 00-00>
+102/139 Test #102: Strategies/EngineTest.RangeEtAfficherTout/Hash  # GetParam() = 4-byte object <01-00 00-00> .............................   Passed    0.01 sec
+        Start 103: Strategies/EngineTest.RangeEtAfficherTout/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+103/139 Test #103: Strategies/EngineTest.RangeEtAfficherTout/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ...........................   Passed    0.01 sec
+        Start 104: Strategies/EngineTest.ResetVideEtGardeLaStrategie/Tree  # GetParam() = 4-byte object <00-00 00-00>
+104/139 Test #104: Strategies/EngineTest.ResetVideEtGardeLaStrategie/Tree  # GetParam() = 4-byte object <00-00 00-00> .....................   Passed    0.01 sec
+        Start 105: Strategies/EngineTest.ResetVideEtGardeLaStrategie/Hash  # GetParam() = 4-byte object <01-00 00-00>
+105/139 Test #105: Strategies/EngineTest.ResetVideEtGardeLaStrategie/Hash  # GetParam() = 4-byte object <01-00 00-00> .....................   Passed    0.01 sec
+        Start 106: Strategies/EngineTest.ResetVideEtGardeLaStrategie/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+106/139 Test #106: Strategies/EngineTest.ResetVideEtGardeLaStrategie/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ...................   Passed    0.01 sec
+        Start 107: Strategies/FaultInjection.PutEchoueAChaqueAllocationPossible/Tree  # GetParam() = 4-byte object <00-00 00-00>
+107/139 Test #107: Strategies/FaultInjection.PutEchoueAChaqueAllocationPossible/Tree  # GetParam() = 4-byte object <00-00 00-00> ..........   Passed    0.02 sec
+        Start 108: Strategies/FaultInjection.PutEchoueAChaqueAllocationPossible/Hash  # GetParam() = 4-byte object <01-00 00-00>
+108/139 Test #108: Strategies/FaultInjection.PutEchoueAChaqueAllocationPossible/Hash  # GetParam() = 4-byte object <01-00 00-00> ..........   Passed    0.02 sec
+        Start 109: Strategies/FaultInjection.PutEchoueAChaqueAllocationPossible/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+109/139 Test #109: Strategies/FaultInjection.PutEchoueAChaqueAllocationPossible/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ........   Passed    0.02 sec
+        Start 110: Strategies/FaultInjection.MigrationInterrompueGardeLAncienMoteur/Tree  # GetParam() = 4-byte object <00-00 00-00>
+110/139 Test #110: Strategies/FaultInjection.MigrationInterrompueGardeLAncienMoteur/Tree  # GetParam() = 4-byte object <00-00 00-00> ......   Passed    0.03 sec
+        Start 111: Strategies/FaultInjection.MigrationInterrompueGardeLAncienMoteur/Hash  # GetParam() = 4-byte object <01-00 00-00>
+111/139 Test #111: Strategies/FaultInjection.MigrationInterrompueGardeLAncienMoteur/Hash  # GetParam() = 4-byte object <01-00 00-00> ......   Passed    0.02 sec
+        Start 112: Strategies/FaultInjection.MigrationInterrompueGardeLAncienMoteur/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+112/139 Test #112: Strategies/FaultInjection.MigrationInterrompueGardeLAncienMoteur/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ....   Passed    0.03 sec
+        Start 113: Strategies/FaultInjection.OperationsAleatoiresAvecPannes/Tree  # GetParam() = 4-byte object <00-00 00-00>
+113/139 Test #113: Strategies/FaultInjection.OperationsAleatoiresAvecPannes/Tree  # GetParam() = 4-byte object <00-00 00-00> ..............   Passed    0.04 sec
+        Start 114: Strategies/FaultInjection.OperationsAleatoiresAvecPannes/Hash  # GetParam() = 4-byte object <01-00 00-00>
+114/139 Test #114: Strategies/FaultInjection.OperationsAleatoiresAvecPannes/Hash  # GetParam() = 4-byte object <01-00 00-00> ..............   Passed    0.03 sec
+        Start 115: Strategies/FaultInjection.OperationsAleatoiresAvecPannes/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+115/139 Test #115: Strategies/FaultInjection.OperationsAleatoiresAvecPannes/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ............   Passed    0.12 sec
+        Start 116: Strategies/PmrRelease.DestructionRendToutLaMemoire/Tree  # GetParam() = 4-byte object <00-00 00-00>
+116/139 Test #116: Strategies/PmrRelease.DestructionRendToutLaMemoire/Tree  # GetParam() = 4-byte object <00-00 00-00> ....................   Passed    0.14 sec
+        Start 117: Strategies/PmrRelease.DestructionRendToutLaMemoire/Hash  # GetParam() = 4-byte object <01-00 00-00>
+117/139 Test #117: Strategies/PmrRelease.DestructionRendToutLaMemoire/Hash  # GetParam() = 4-byte object <01-00 00-00> ....................   Passed    0.11 sec
+        Start 118: Strategies/PmrRelease.DestructionRendToutLaMemoire/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+118/139 Test #118: Strategies/PmrRelease.DestructionRendToutLaMemoire/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ..................   Passed    1.12 sec
+        Start 119: Strategies/PmrRelease.ResetDuMoteurLibereAutantQuUnMoteurNeuf/Tree  # GetParam() = 4-byte object <00-00 00-00>
+119/139 Test #119: Strategies/PmrRelease.ResetDuMoteurLibereAutantQuUnMoteurNeuf/Tree  # GetParam() = 4-byte object <00-00 00-00> .........   Passed    0.11 sec
+        Start 120: Strategies/PmrRelease.ResetDuMoteurLibereAutantQuUnMoteurNeuf/Hash  # GetParam() = 4-byte object <01-00 00-00>
+120/139 Test #120: Strategies/PmrRelease.ResetDuMoteurLibereAutantQuUnMoteurNeuf/Hash  # GetParam() = 4-byte object <01-00 00-00> .........   Passed    0.08 sec
+        Start 121: Strategies/PmrRelease.ResetDuMoteurLibereAutantQuUnMoteurNeuf/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+121/139 Test #121: Strategies/PmrRelease.ResetDuMoteurLibereAutantQuUnMoteurNeuf/Hybrid  # GetParam() = 4-byte object <02-00 00-00> .......   Passed    0.71 sec
+        Start 122: Strategies/DecoratorTest.EstTransparent/Tree  # GetParam() = 4-byte object <00-00 00-00>
+122/139 Test #122: Strategies/DecoratorTest.EstTransparent/Tree  # GetParam() = 4-byte object <00-00 00-00> ...............................   Passed    0.01 sec
+        Start 123: Strategies/DecoratorTest.EstTransparent/Hash  # GetParam() = 4-byte object <01-00 00-00>
+123/139 Test #123: Strategies/DecoratorTest.EstTransparent/Hash  # GetParam() = 4-byte object <01-00 00-00> ...............................   Passed    0.01 sec
+        Start 124: Strategies/DecoratorTest.EstTransparent/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+124/139 Test #124: Strategies/DecoratorTest.EstTransparent/Hybrid  # GetParam() = 4-byte object <02-00 00-00> .............................   Passed    0.02 sec
+        Start 125: Strategies/DecoratorTest.CompteLesOperations/Tree  # GetParam() = 4-byte object <00-00 00-00>
+125/139 Test #125: Strategies/DecoratorTest.CompteLesOperations/Tree  # GetParam() = 4-byte object <00-00 00-00> ..........................   Passed    0.02 sec
+        Start 126: Strategies/DecoratorTest.CompteLesOperations/Hash  # GetParam() = 4-byte object <01-00 00-00>
+126/139 Test #126: Strategies/DecoratorTest.CompteLesOperations/Hash  # GetParam() = 4-byte object <01-00 00-00> ..........................   Passed    0.01 sec
+        Start 127: Strategies/DecoratorTest.CompteLesOperations/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+127/139 Test #127: Strategies/DecoratorTest.CompteLesOperations/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ........................   Passed    0.01 sec
+        Start 128: Strategies/DecoratorTest.CompteLesErreursEtPropageLesExceptions/Tree  # GetParam() = 4-byte object <00-00 00-00>
+128/139 Test #128: Strategies/DecoratorTest.CompteLesErreursEtPropageLesExceptions/Tree  # GetParam() = 4-byte object <00-00 00-00> .......   Passed    0.02 sec
+        Start 129: Strategies/DecoratorTest.CompteLesErreursEtPropageLesExceptions/Hash  # GetParam() = 4-byte object <01-00 00-00>
+129/139 Test #129: Strategies/DecoratorTest.CompteLesErreursEtPropageLesExceptions/Hash  # GetParam() = 4-byte object <01-00 00-00> .......   Passed    0.02 sec
+        Start 130: Strategies/DecoratorTest.CompteLesErreursEtPropageLesExceptions/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+130/139 Test #130: Strategies/DecoratorTest.CompteLesErreursEtPropageLesExceptions/Hybrid  # GetParam() = 4-byte object <02-00 00-00> .....   Passed    0.02 sec
+        Start 131: Strategies/DecoratorTest.MemesResultatsQueSansDecorator/Tree  # GetParam() = 4-byte object <00-00 00-00>
+131/139 Test #131: Strategies/DecoratorTest.MemesResultatsQueSansDecorator/Tree  # GetParam() = 4-byte object <00-00 00-00> ...............   Passed    0.02 sec
+        Start 132: Strategies/DecoratorTest.MemesResultatsQueSansDecorator/Hash  # GetParam() = 4-byte object <01-00 00-00>
+132/139 Test #132: Strategies/DecoratorTest.MemesResultatsQueSansDecorator/Hash  # GetParam() = 4-byte object <01-00 00-00> ...............   Passed    0.02 sec
+        Start 133: Strategies/DecoratorTest.MemesResultatsQueSansDecorator/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+133/139 Test #133: Strategies/DecoratorTest.MemesResultatsQueSansDecorator/Hybrid  # GetParam() = 4-byte object <02-00 00-00> .............   Passed    0.04 sec
+        Start 134: Strategies/DecoratorTest.ResetMetrics/Tree  # GetParam() = 4-byte object <00-00 00-00>
+134/139 Test #134: Strategies/DecoratorTest.ResetMetrics/Tree  # GetParam() = 4-byte object <00-00 00-00> .................................   Passed    0.01 sec
+        Start 135: Strategies/DecoratorTest.ResetMetrics/Hash  # GetParam() = 4-byte object <01-00 00-00>
+135/139 Test #135: Strategies/DecoratorTest.ResetMetrics/Hash  # GetParam() = 4-byte object <01-00 00-00> .................................   Passed    0.01 sec
+        Start 136: Strategies/DecoratorTest.ResetMetrics/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+136/139 Test #136: Strategies/DecoratorTest.ResetMetrics/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ...............................   Passed    0.01 sec
+        Start 137: Strategies/DecoratorTest.ViaLaFacadeEtApresMigration/Tree  # GetParam() = 4-byte object <00-00 00-00>
+137/139 Test #137: Strategies/DecoratorTest.ViaLaFacadeEtApresMigration/Tree  # GetParam() = 4-byte object <00-00 00-00> ..................   Passed    0.01 sec
+        Start 138: Strategies/DecoratorTest.ViaLaFacadeEtApresMigration/Hash  # GetParam() = 4-byte object <01-00 00-00>
+138/139 Test #138: Strategies/DecoratorTest.ViaLaFacadeEtApresMigration/Hash  # GetParam() = 4-byte object <01-00 00-00> ..................   Passed    0.01 sec
+        Start 139: Strategies/DecoratorTest.ViaLaFacadeEtApresMigration/Hybrid  # GetParam() = 4-byte object <02-00 00-00>
+139/139 Test #139: Strategies/DecoratorTest.ViaLaFacadeEtApresMigration/Hybrid  # GetParam() = 4-byte object <02-00 00-00> ................   Passed    0.01 sec
+
+98% tests passed, 3 tests failed out of 139
+
+Total Test time (real) =   7.64 sec
+
+The following tests FAILED:
+	 50 - Strategies/StorageContract.T05_IntervalleAuxLimitesDeInt/Tree  # GetParam() = 4-byte object <00-00 00-00> (Failed)
+	 51 - Strategies/StorageContract.T05_IntervalleAuxLimitesDeInt/Hash  # GetParam() = 4-byte object <01-00 00-00> (Failed)
+	 52 - Strategies/StorageContract.T05_IntervalleAuxLimitesDeInt/Hybrid  # GetParam() = 4-byte object <02-00 00-00> (Failed)
+Errors while running CTest

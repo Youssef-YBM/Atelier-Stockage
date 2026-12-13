@@ -1,0 +1,5 @@
+[C2 FIX] pointeur stable / cle / reserve()
+buckets : 13 -> 1109 (rehash)
+(1) pointeur toujours valide et identique : oui
+(3) apres reserve(1000) : buckets 1031 -> 1031, iterateur valide : oui
+OK

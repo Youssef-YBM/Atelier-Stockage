@@ -1,0 +1,4 @@
+[C7 FIX] destruction iterative de 1000000 noeuds
+  liste construite, destruction...
+  destruction terminee sans debordement de pile
+OK

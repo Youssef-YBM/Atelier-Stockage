@@ -1,0 +1,2 @@
+[C1 BUG] erase(it) puis ++it sur un iterateur invalide
+taille = 5 (resultat non fiable)
