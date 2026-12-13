@@ -153,7 +153,8 @@ private:
                   << "  4 Supprimer          5 Afficher tout      6 Afficher (ordre id)\n"
                   << "  7 Intervalle d'ids   8 Filtrer            9 Statistiques\n"
                   << " 10 Reinitialiser     11 Changer strategie 12 Generer N capteurs\n"
-                  << " 13 Verifier les index (validate)            0 Quitter\n";
+                  << " 13 Verifier les index (validate)  14 Metriques (Decorator)\n"
+                  << "  0 Quitter\n";
     }
 
     void dispatch(int c) {
@@ -171,6 +172,7 @@ private:
             case 11: cmdSwitch(); break;
             case 12: cmdGenerate(); break;
             case 13: std::cout << (engine_.validate() ? "  index coherents.\n" : "  ! INCOHERENCE\n"); break;
+            case 14: cmdMetrics(); break;
             default: std::cout << "  ! choix inconnu\n";
         }
     }
@@ -281,7 +283,30 @@ private:
         std::cout << "  " << added << " ajoutes, " << skipped << " deja presents.\n";
     }
 
-    StorageEngine engine_{StorageKind::Tree};
+    // Métriques par opération, mesurées par le Decorator InstrumentedStorage.
+    void cmdMetrics() const {
+        const InstrumentedStorage* inst = engine_.instrumentation();
+        if (!inst) { std::cout << "  moteur non instrumente.\n"; return; }
+        const StorageMetrics& m = inst->metrics();
+        auto row = [](const char* name, const OpMetrics& op) {
+            if (op.calls == 0) return;
+            std::cout << "  " << std::left << std::setw(15) << name << std::right
+                      << " appels=" << std::setw(8) << op.calls
+                      << " erreurs=" << std::setw(4) << op.errors << std::fixed
+                      << std::setprecision(1) << " moy=" << std::setw(9) << op.meanNs()
+                      << " ns  max=" << op.maxNs << " ns\n";
+            std::cout.unsetf(std::ios::fixed);
+        };
+        std::cout << "  (depuis la creation de la strategie courante)\n";
+        row("put", m.put);         row("add", m.add);       row("update", m.update);
+        row("erase", m.erase);     row("get", m.get);       row("range", m.range);
+        row("forEach", m.forEach); row("forEachOrdered", m.forEachOrdered); row("clear", m.clear);
+        std::cout << "  get : " << m.getHits << " trouves / " << m.getMisses << " absents\n";
+    }
+
+    // Moteur instrumenté : le Decorator est ajouté par la Factory, sans que le
+    // reste de la console ait besoin de le savoir.
+    StorageEngine engine_{StorageKind::Tree, StorageOptions{.instrumented = true}};
 };
 
 } // namespace
