@@ -42,7 +42,7 @@
 \usepackage[table]{xcolor}
 \usepackage{listings}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,calc,shapes.multipart}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.multipart,backgrounds}
 \usepackage[most]{tcolorbox}
 \usepackage{hyperref}
 
@@ -336,8 +336,8 @@ PlantUML complète se trouve dans \code{docs/uml\_class.puml}.
 \shorthandoff{;:!?}%
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
-  cls/.style={draw=ssblue,fill=white,rectangle split,rectangle split parts=2,
-     rectangle split part fill={sslight,white},font=\scriptsize,align=left,
+  cls/.style={draw=ssblue,rectangle split,rectangle split parts=2,
+     font=\scriptsize,align=left,
      inner sep=3pt,minimum width=3.4cm},
   realize/.style={dashed,-{Triangle[open,length=2.2mm,width=2.2mm]},ssblue},
   inherit/.style={-{Triangle[open,length=2.2mm,width=2.2mm]},ssblue},
@@ -398,6 +398,11 @@ PlantUML complète se trouve dans \code{docs/uml\_class.puml}.
 \draw[dep] ($(hyb.south)+(0.9,0)$) -- node[lab,right]{alloue via} (mr.north);
 \draw[inherit] (cr.west) -- (mr.east);
 \draw[aggr] (cr.south) -- ++(0,-0.5) -| node[lab,pos=0.25,below]{upstream} (mr.south);
+\begin{scope}[on background layer]
+\foreach \n in {app,eng,fac,val,ist,tree,hash,hyb,ins,sen,mr,cr}{
+  \fill[white] (\n.north west) rectangle (\n.south east);
+  \fill[sslight] (\n.north west) rectangle (\n.one split east);}
+\end{scope}
 \end{tikzpicture}}
 \caption{Diagramme de classes simplifié (relations de propriété explicites)}
 \label{fig:uml}
